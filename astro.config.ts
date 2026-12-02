@@ -53,5 +53,9 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Three.js (~540 kB) je samostatný chunk načítaný líně až po zobrazení stránky.
+      chunkSizeWarningLimit: 600,
+    },
   },
 });

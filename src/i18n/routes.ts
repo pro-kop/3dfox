@@ -64,6 +64,10 @@ export function isLocale(value: string | undefined): value is Locale {
   return locales.some((l) => l === value);
 }
 
+export function isPageId(value: string): value is PageId {
+  return pageIds.some((id) => id === value);
+}
+
 export function hasPage(id: PageId, locale: Locale): boolean {
   return routes[id][locale] !== undefined;
 }

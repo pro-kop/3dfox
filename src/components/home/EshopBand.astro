@@ -1,0 +1,119 @@
+---
+/**
+ * E-shop pás – jen v jazycích, které mají e-shop (src/config/site.ts).
+ * Bez vymyšlených produktů a cen. Ověřené recenze jako social proof.
+ */
+import Icon from '../ui/Icon.astro';
+import ExternalLabel from '../ui/ExternalLabel.astro';
+import { eshopByLocale, reviewsByLocale } from '../../config/site';
+import type { HomeContent, Ui } from '../../i18n/content';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  eshop: NonNullable<HomeContent['eshop']>;
+  ui: Ui;
+}
+
+const { locale, eshop, ui } = Astro.props;
+const url = eshopByLocale[locale];
+const reviews = reviewsByLocale[locale];
+---
+
+{url && (
+  <section class="py-20 lg:py-28" aria-labelledby="eshop-nadpis">
+    <div class="container-site">
+      <div class="eshop-band" data-reveal>
+        <div class="eshop-glow" aria-hidden="true" />
+        <div class="relative grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div>
+            <p class="eyebrow eshop-eyebrow">{eshop.eyebrow}</p>
+            <h2 id="eshop-nadpis" class="mt-4 text-h1 font-bold tracking-tight">
+              {eshop.heading}
+            </h2>
+            <p class="mt-5 max-w-xl text-lead">{eshop.text}</p>
+            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a href={url} target="_blank" rel="noopener" class="btn btn-dark" data-eshop-link>
+                <Icon name="cart" size={18} />
+                {eshop.cta}
+                <ExternalLabel text={ui.newTab} />
+                <Icon name="external" size={16} class="btn-icon" />
+              </a>
+              {reviews && eshop.reviewsLabel && (
+                <a href={reviews.url} target="_blank" rel="noopener" class="reviews-link">
+                  <Icon name="star" size={18} />
+                  {eshop.reviewsLabel}
+                  <ExternalLabel text={ui.newTab} />
+                </a>
+              )}
+            </div>
+          </div>
+          <ul class="flex flex-col gap-3">
+            {eshop.points.map((point) => (
+              <li class="eshop-point">
+                <Icon name="check" size={20} class="shrink-0" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .eshop-band {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2rem, 1rem + 4vw, 4.5rem);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-brand);
+    color: var(--color-ink);
+  }
+  .eshop-glow {
+    position: absolute;
+    inset: -40% -10% auto auto;
+    width: 36rem;
+    height: 36rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgb(255 255 255 / 0.35), transparent 65%);
+  }
+  .eshop-eyebrow {
+    color: var(--color-ink);
+  }
+  .btn-dark {
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+  .btn-dark:hover {
+    background-color: #000;
+    box-shadow: var(--shadow-lift);
+  }
+  .reviews-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-thickness var(--duration-fast) linear;
+  }
+  .reviews-link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .eshop-point {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-card);
+    background-color: rgb(255 255 255 / 0.55);
+    font-weight: 500;
+  }
+  .eshop-band :focus-visible {
+    outline-color: var(--color-ink);
+  }
+</style>

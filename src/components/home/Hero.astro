@@ -1,0 +1,278 @@
+---
+/**
+ * Hero homepage: nadpis o vlastní výrobě, 2 CTA a 3D scéna (Three.js).
+ * Statický záložní obrázek (inline SVG) je vidět vždy jako první; 3D se načte až po
+ * zobrazení obsahu, jen s WebGL a bez `prefers-reduced-motion`.
+ */
+import Icon from '../ui/Icon.astro';
+import ExternalLabel from '../ui/ExternalLabel.astro';
+import RichText from '../ui/RichText.astro';
+import { resolveTarget } from '../../i18n/links';
+import type { HomeContent, Ui } from '../../i18n/content';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  hero: HomeContent['hero'];
+  ui: Ui;
+}
+
+const { locale, hero, ui } = Astro.props;
+const ctas = [
+  { ...hero.primary, variant: 'btn-primary' },
+  { ...hero.secondary, variant: 'btn-secondary' },
+].flatMap((c) => {
+  const link = resolveTarget(c.target, locale);
+  return link ? [{ ...c, ...link }] : [];
+});
+---
+
+<section class="hero relative overflow-hidden" data-hero>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="container-site relative grid items-center gap-8 pt-[calc(var(--header-height)+2.5rem)] pb-16 lg:min-h-[min(100svh,56rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:pt-[calc(var(--header-height)+1rem)] lg:pb-20">
+    <div class="relative z-10 max-w-2xl">
+      <p class="eyebrow" data-hero-intro>
+        {hero.eyebrow}
+      </p>
+      <h1 class="mt-5 text-display font-bold" data-hero-intro>
+        <RichText text={hero.heading} />
+        <span class="mt-3 block text-[0.62em] leading-[1.08] text-brand-ink">
+          <RichText text={hero.headingAccent} />
+        </span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lead text-ink-muted" data-hero-intro>
+        <RichText text={hero.text} />
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3" data-hero-intro>
+        {ctas.map((cta) => (
+          <a
+            href={cta.href}
+            class:list={['btn', cta.variant]}
+            target={cta.external ? '_blank' : undefined}
+            rel={cta.external ? 'noopener' : undefined}
+            data-eshop-link={cta.target === 'eshop' ? '' : undefined}
+          >
+            {cta.target === 'eshop' && <Icon name="cart" size={18} />}
+            {cta.label}
+            {cta.external ? (
+              <>
+                <ExternalLabel text={ui.newTab} />
+                <Icon name="external" size={16} class="btn-icon" />
+              </>
+            ) : (
+              <Icon name="arrow-right" size={18} class="btn-icon" />
+            )}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="hero-visual relative" role="img" aria-label={hero.sceneLabel} data-hero-visual>
+      <!-- Statický záložní obrázek: bez WebGL, při omezeném pohybu a do načtení 3D -->
+      <svg
+        class="hero-fallback absolute inset-0 h-full w-full"
+        viewBox="0 0 600 560"
+        aria-hidden="true"
+        data-hero-fallback
+      >
+        <defs>
+          <linearGradient id="hf-wind" x1="0" x2="1">
+            <stop offset="0" stop-color="#4f9419"></stop>
+            <stop offset="0.5" stop-color="#7bc83f"></stop>
+            <stop offset="1" stop-color="#4f9419"></stop>
+          </linearGradient>
+          <linearGradient id="hf-vase" x1="0" x2="1">
+            <stop offset="0" stop-color="#4f9419"></stop>
+            <stop offset="0.55" stop-color="#7bc83f"></stop>
+            <stop offset="1" stop-color="#3b7313"></stop>
+          </linearGradient>
+        </defs>
+        <!-- cívka -->
+        <g transform="translate(150 150) rotate(-18)">
+          <ellipse cx="0" cy="0" rx="112" ry="112" fill="#1d211d"></ellipse>
+          <ellipse cx="0" cy="0" rx="92" ry="92" fill="url(#hf-wind)"></ellipse>
+          {Array.from({ length: 9 }, (_, i) => (
+            <circle
+              cx="0"
+              cy="0"
+              r={88 - i * 7}
+              fill="none"
+              stroke="#3b7313"
+              stroke-opacity="0.35"
+              stroke-width="1.2"
+            />
+          ))}
+          <circle cx="0" cy="0" r="92" fill="none" stroke="#188ef0" stroke-width="4"></circle>
+          <circle cx="0" cy="0" r="30" fill="#b8bfb8"></circle>
+          <circle cx="0" cy="0" r="12" fill="#1d211d"></circle>
+        </g>
+        <!-- vlákno -->
+        <path
+          d="M232 96 C 330 40, 420 60, 410 190 S 400 250, 402 262"
+          fill="none"
+          stroke="#63b521"
+          stroke-width="5"
+          stroke-linecap="round"
+        ></path>
+        <!-- tryska -->
+        <rect x="388" y="232" width="28" height="30" rx="4" fill="#1d211d"></rect>
+        <path d="M394 262 h16 l-6 12 h-4z" fill="#c9a227"></path>
+        <!-- tištěná váza po vrstvách -->
+        <g>
+          {Array.from({ length: 18 }, (_, i) => {
+            const y = 486 - i * 12;
+            const w = 92 + Math.sin(i / 5) * 26 - i * 1.2;
+            return (
+              <rect
+                x={402 - w}
+                y={y}
+                width={w * 2}
+                height="10"
+                rx="5"
+                fill="url(#hf-vase)"
+                opacity={0.75 + i * 0.012}
+              />
+            );
+          })}
+        </g>
+        <ellipse cx="402" cy="508" rx="150" ry="16" fill="#2a2f2a"></ellipse>
+      </svg>
+      <canvas
+        class="hero-canvas absolute inset-0 h-full w-full"
+        aria-hidden="true"
+        data-hero-canvas
+      ></canvas>
+    </div>
+  </div>
+  <a href="#duvera" class="scroll-hint" aria-label={hero.scrollHint}>
+    <span aria-hidden="true"></span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(60rem 40rem at 85% 30%, rgb(99 181 33 / 0.12), transparent 60%),
+      radial-gradient(40rem 30rem at 10% 90%, rgb(24 142 240 / 0.08), transparent 60%),
+      var(--color-bg);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgb(29 29 27 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(29 29 27 / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 70%);
+  }
+  .hero-visual {
+    aspect-ratio: 600 / 560;
+    width: 100%;
+    max-width: 38rem;
+    justify-self: center;
+  }
+  .hero-canvas {
+    opacity: 0;
+    transition: opacity 900ms var(--ease-out-expo);
+  }
+  .hero-visual[data-3d='ready'] .hero-canvas {
+    opacity: 1;
+  }
+  .hero-fallback {
+    transition: opacity 600ms var(--ease-out-expo);
+  }
+  .hero-visual[data-3d='ready'] .hero-fallback {
+    opacity: 0;
+  }
+  .scroll-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 1.25rem;
+    display: none;
+    width: 1.75rem;
+    height: 2.75rem;
+    margin-left: -0.875rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+  }
+  .scroll-hint span {
+    position: absolute;
+    left: 50%;
+    top: 0.5rem;
+    width: 4px;
+    height: 8px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background-color: var(--color-ink);
+    animation: scroll-dot 1.8s var(--ease-out-expo) infinite;
+  }
+  @media (min-width: 64rem) and (min-height: 44rem) {
+    .scroll-hint {
+      display: block;
+    }
+  }
+  @keyframes scroll-dot {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    70% {
+      transform: translateY(14px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const visual = document.querySelector<HTMLElement>('[data-hero-visual]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function hasWebGL(): boolean {
+    try {
+      const test = document.createElement('canvas');
+      return Boolean(test.getContext('webgl2') ?? test.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  }
+
+  function whenIdle(callback: () => void) {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(callback, { timeout: 2500 });
+    } else {
+      setTimeout(callback, 600);
+    }
+  }
+
+  function start() {
+    if (!hero || !visual || !canvas || reducedMotion || !hasWebGL()) return;
+    const lite = window.matchMedia('(max-width: 63.99rem), (pointer: coarse)').matches;
+    whenIdle(() => {
+      import('../../scripts/hero-scene')
+        .then(({ initHeroScene }) => {
+          initHeroScene({
+            canvas,
+            container: hero,
+            lite,
+            onReady: () => {
+              visual.dataset['3d'] = 'ready';
+            },
+          });
+        })
+        .catch(() => {
+          // 3D se nenačetlo – zůstává statický záložní obrázek
+        });
+    });
+  }
+
+  // 3D a těžké skripty až po zobrazení hlavního obsahu
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+</script>

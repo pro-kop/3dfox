@@ -1,7 +1,19 @@
 ---
+/**
+ * Homepage ve všech jazycích. Obsah: src/content/home/<jazyk>.json
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getHomeContent } from '../../i18n/content';
-import { locales, type Locale } from '../../i18n/routes';
+import Hero from '../../components/home/Hero.astro';
+import TrustBar from '../../components/home/TrustBar.astro';
+import ProductionStory from '../../components/home/ProductionStory.astro';
+import Services from '../../components/home/Services.astro';
+import Courses from '../../components/home/Courses.astro';
+import EshopBand from '../../components/home/EshopBand.astro';
+import About from '../../components/home/About.astro';
+import FinalCta from '../../components/home/FinalCta.astro';
+import OrganizationJsonLd from '../../components/home/OrganizationJsonLd.astro';
+import { getHomeContent, getUi } from '../../i18n/content';
+import { hasPage, locales, type Locale } from '../../i18n/routes';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale }, props: { locale } }));
@@ -13,6 +25,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const home = await getHomeContent(locale);
+const ui = await getUi(locale);
 ---
 
 <BaseLayout
@@ -22,9 +35,18 @@ const home = await getHomeContent(locale);
   description={home.description}
   fullTitle
 >
-  <section class="pt-[calc(var(--header-height)+4rem)] pb-24">
-    <div class="container-site">
-      <h1 class="text-display font-bold">{home.hero.heading}</h1>
-    </div>
-  </section>
+  <OrganizationJsonLd slot="head" />
+  <Hero locale={locale} hero={home.hero} ui={ui} />
+  <TrustBar locale={locale} trust={home.trust} />
+  <ProductionStory locale={locale} production={home.production} ui={ui} />
+  <Services locale={locale} services={home.services} ui={ui} />
+  {home.courses && hasPage('kurzy', locale) && <Courses locale={locale} courses={home.courses} />}
+  {home.eshop && <EshopBand locale={locale} eshop={home.eshop} ui={ui} />}
+  <About about={home.about} />
+  <FinalCta locale={locale} finalCta={home.finalCta} ui={ui} />
 </BaseLayout>
+
+<script>
+  import { initHomeMotion } from '../../scripts/home-motion';
+  initHomeMotion();
+</script>

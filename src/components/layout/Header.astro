@@ -72,7 +72,7 @@ const navItems = navPageIds
         )}
         <button
           type="button"
-          class="menu-toggle lg:hidden"
+          class="menu-toggle inline-grid place-items-center lg:hidden"
           aria-expanded="false"
           aria-controls="mobile-menu"
           data-menu-toggle
@@ -197,7 +197,7 @@ const navItems = navPageIds
     margin-top: 0.75rem;
     border-color: rgb(29 29 27 / 0.08);
     border-radius: var(--radius-card);
-    background-color: rgb(246 247 243 / 0.72);
+    background-color: rgb(246 247 243 / 0.9);
     box-shadow: var(--shadow-float);
   }
   .site-header[data-scrolled='true'][data-menu-open='false'] .header-inner {
@@ -211,7 +211,7 @@ const navItems = navPageIds
   }
   .header-logo :global(svg) {
     display: block;
-    height: 2.75rem;
+    height: 3.25rem;
     width: auto;
     transition: transform var(--duration-base) var(--ease-out-expo);
   }
@@ -253,8 +253,6 @@ const navItems = navPageIds
   }
 
   .menu-toggle {
-    display: inline-grid;
-    place-items: center;
     width: 2.75rem;
     height: 2.75rem;
     border-radius: var(--radius-btn);

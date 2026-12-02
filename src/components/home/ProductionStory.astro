@@ -1,0 +1,156 @@
+---
+/**
+ * „Od granulátu po cívku“ – scrollem řízený příběh vlastní výroby.
+ * Desktop: levý sloupec je sticky s ukazatelem postupu, kroky se aktivují při scrollu.
+ * Bez JS / při omezeném pohybu: všechny kroky jsou vidět pod sebou.
+ */
+import Icon from '../ui/Icon.astro';
+import ExternalLabel from '../ui/ExternalLabel.astro';
+import ImagePlaceholder from '../ui/ImagePlaceholder.astro';
+import RichText from '../ui/RichText.astro';
+import { resolveTarget } from '../../i18n/links';
+import type { HomeContent, Ui } from '../../i18n/content';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  production: HomeContent['production'];
+  ui: Ui;
+}
+
+const { locale, production, ui } = Astro.props;
+const cta = resolveTarget(production.cta.target, locale);
+---
+
+<section class="on-dark story bg-dark text-on-dark" aria-labelledby="vyroba-nadpis" data-story>
+  <div class="container-site grid gap-12 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-32">
+    <div class="lg:sticky lg:top-[calc(var(--header-height)+3rem)] lg:self-start">
+      <p class="eyebrow" data-reveal>
+        {production.eyebrow}
+      </p>
+      <h2 id="vyroba-nadpis" class="mt-4 text-h1 font-bold tracking-tight" data-reveal>
+        {production.heading}
+      </h2>
+      <p class="mt-6 max-w-md text-lead text-on-dark-muted" data-reveal>
+        <RichText text={production.text} />
+      </p>
+
+      <ol class="story-rail mt-10 hidden lg:block" aria-hidden="true">
+        <span class="story-rail-fill" data-story-fill></span>
+        {production.steps.map((step, index) => (
+          <li class="story-rail-item" data-story-dot={index}>
+            <span class="story-rail-dot">{String(index + 1).padStart(2, '0')}</span>
+            <span class="story-rail-label">{step.title}</span>
+          </li>
+        ))}
+      </ol>
+
+      {cta && (
+        <a
+          href={cta.href}
+          class="btn btn-primary mt-10"
+          target={cta.external ? '_blank' : undefined}
+          rel={cta.external ? 'noopener' : undefined}
+          data-eshop-link={production.cta.target === 'eshop' ? '' : undefined}
+        >
+          {production.cta.label}
+          {cta.external ? (
+            <>
+              <ExternalLabel text={ui.newTab} />
+              <Icon name="external" size={16} class="btn-icon" />
+            </>
+          ) : (
+            <Icon name="arrow-right" size={18} class="btn-icon" />
+          )}
+        </a>
+      )}
+    </div>
+
+    <ol class="flex flex-col gap-12 lg:gap-[22vh] lg:py-[8vh]">
+      {production.steps.map((step, index) => (
+        <li class="story-step" data-story-step={index}>
+          <ImagePlaceholder note={step.imageNote} ratio="16 / 10" dark />
+          <div class="mt-6 flex gap-5">
+            <span class="story-step-number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 class="text-h3 font-semibold">{step.title}</h3>
+              <p class="mt-2 max-w-lg text-on-dark-muted">
+                <RichText text={step.text} />
+              </p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .story {
+    background-image:
+      radial-gradient(50rem 30rem at 0% 0%, rgb(99 181 33 / 0.14), transparent 60%),
+      radial-gradient(40rem 30rem at 100% 100%, rgb(24 142 240 / 0.1), transparent 60%);
+  }
+  .story-rail {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-left: 0;
+  }
+  .story-rail::before,
+  .story-rail-fill {
+    content: '';
+    position: absolute;
+    left: 1.0625rem;
+    top: 1rem;
+    bottom: 1rem;
+    width: 2px;
+    background-color: rgb(255 255 255 / 0.18);
+  }
+  .story-rail-fill {
+    background-color: var(--color-brand);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .story-rail-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-on-dark-muted);
+    transition: color var(--duration-base) var(--ease-out-expo);
+  }
+  .story-rail-dot {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid rgb(255 255 255 / 0.3);
+    border-radius: 999px;
+    background-color: var(--color-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition:
+      border-color var(--duration-base) var(--ease-out-expo),
+      background-color var(--duration-base) var(--ease-out-expo),
+      color var(--duration-base) var(--ease-out-expo);
+  }
+  .story-rail-item.is-active {
+    color: var(--color-on-dark);
+  }
+  .story-rail-item.is-active .story-rail-dot {
+    border-color: var(--color-brand);
+    background-color: var(--color-brand);
+    color: var(--color-ink);
+  }
+  .story-step-number {
+    flex-shrink: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-brand);
+  }
+</style>

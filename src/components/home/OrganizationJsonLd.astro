@@ -1,0 +1,33 @@
+---
+/**
+ * JSON-LD Organization – jen ověřené údaje (zdroje: docs/zdroje-obsahu.md).
+ */
+import { company, eshopByLocale, socialLinks } from '../../config/site';
+import { absoluteUrl } from '../../i18n/url';
+
+// en e-shop (3dfoxshop.com) zatím neodpovídá, proto ho do sameAs nezařazujeme.
+const eshops = (['cs', 'sk', 'de'] as const).flatMap((l) => {
+  const url = eshopByLocale[l];
+  return url ? [url] : [];
+});
+
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.brand,
+  legalName: company.legalName,
+  url: absoluteUrl('/cs/'),
+  logo: absoluteUrl('/logo/3dfox-logo.png'),
+  identifier: { '@type': 'PropertyValue', propertyID: 'IČO', value: company.companyId },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Srbská 497',
+    postalCode: '460 01',
+    addressLocality: 'Liberec',
+    addressCountry: 'CZ',
+  },
+  sameAs: [...eshops, ...socialLinks.map((s) => s.url)],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(data)} />

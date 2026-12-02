@@ -1,0 +1,69 @@
+---
+/**
+ * Pás důvěry: ověřená čísla (zdroj u každé položky v obsahu), animace načítání čísel.
+ * Bez JS a při omezeném pohybu se zobrazí rovnou konečné hodnoty.
+ */
+import type { HomeContent } from '../../i18n/content';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  trust: HomeContent['trust'];
+}
+
+const { locale, trust } = Astro.props;
+const format = new Intl.NumberFormat(locale);
+const items = trust.items.map((item) => {
+  const formatted = item.value !== undefined ? format.format(item.value) : undefined;
+  const display =
+    formatted !== undefined
+      ? `${item.prefix ?? ''}${formatted}${item.suffix ?? ''}`
+      : (item.text ?? '');
+  return { ...item, display };
+});
+---
+
+<section
+  id="duvera"
+  class="relative border-y border-line bg-surface"
+  aria-labelledby="duvera-nadpis"
+>
+  <div class="container-site py-12 lg:py-16">
+    <h2 id="duvera-nadpis" class="sr-only">
+      {trust.heading}
+    </h2>
+    <ul class="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+      {items.map((item, index) => (
+        <li class="trust-item" data-reveal style={`--i: ${index}`}>
+          <p
+            class="trust-value text-[clamp(1.625rem,1.1rem+2.2vw,3rem)] leading-tight font-bold tracking-tight tabular-nums"
+            data-count={item.value}
+            data-prefix={item.prefix ?? ''}
+            data-suffix={item.suffix ?? ''}
+            data-locale={locale}
+          >
+            {item.display}
+          </p>
+          <p class="mt-2 text-ink-muted">{item.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .trust-item {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .trust-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--color-brand), var(--color-accent));
+  }
+</style>
