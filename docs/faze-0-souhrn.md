@@ -37,7 +37,7 @@ Funkční kostra webu 3dfox.cz ve 4 jazycích s hlavičkou, patičkou, technick�
 | `src/assets/logo/`, `src/assets/partners/` | Logo 3D FOX (barevné a bílé), loga partnerů. |
 | `public/` | Favicon (SVG, 32 px, apple-touch), OG obrázek 1200 × 630, logo pro JSON-LD. |
 | `scripts/screenshots.mjs`, `scripts/screenshots-states.mjs` | Screenshoty pro vizuální kontrolu. |
-| `.github/workflows/pages.yml` | Kontroly, testy a nasazení náhledu na GitHub Pages (zatím nepushnuto). |
+| `.github/workflows/pages.yml` | Kontroly, testy a nasazení náhledu na GitHub Pages: https://pro-kop.github.io/3dfox/ (vždy noindex). |
 | `docs/CLAUDE.md` | Doplněné sekce 3 (příkazy, verze, licence) a 11 (rozhodnutí). |
 | `docs/screenshots/faze-0/` | 20 screenshotů (viz níže). |
 
@@ -77,6 +77,11 @@ Na https://www.3dfoxshop.cz/ (a stejně na shop.3dfox.sk a 3dfoxshop.de) jsem zj
 
 Web přebírá barvy a zaoblení. Písmo zůstává Space Grotesk podle CLAUDE.md.
 
+## Nesplněno
+
+- **Barevnost 60/30/10 ze zadání nesplněna.** Podle zadání je světlá hlavní barva (60 %), zelená doplňková (30 %) a modrá `#188EF0` akcent (10 %) pro tlačítka a CTA. Fáze 0 to udělala obráceně: CTA a tlačítka jsou zelená, modrá je jen v textových odkazech a zelená plocha tvoří jen několik pásů. Oprava je první úkol fáze 1 (role barev upřesněny v `docs/CLAUDE.md`, sekce 11).
+- **Vizuální kvalita neodpovídá očekávání** (hodnocení Jana): web působí genericky, kreslený záložní obrázek hero a obrysové ikony služeb jsou „AI ilustrace“, procedurální 3D hero nepůsobí reálně. Požadovaný směr: reálné fotky zakomponované do layoutu, bez ilustrací. Řeší fáze 1.
+
 ## Ověřeno
 
 | Příkaz / kontrola | Výsledek |
@@ -87,12 +92,13 @@ Web přebírá barvy a zaoblení. Písmo zůstává Space Grotesk podle CLAUDE.m
 | `npm run build` | 24 stránek, bez chyb a varování. |
 | `npm run test` – výchozí build (noindex) | 84 passed. |
 | `npm run test` – build pro GitHub Pages (`PUBLIC_BASE_PATH=/3dfox/`) | 84 passed. |
-| `npm run test` – produkční build (`PUBLIC_INDEXING=true`) | 83 passed; `robots.txt` povoluje vše a odkazuje na `https://3dfox.cz/sitemap-index.xml`, meta `index, follow`. |
+| `npm run test` – produkční build (`PUBLIC_INDEXING=true`) | 83 passed (běh před přidáním 84. testu); `robots.txt` povoluje vše a odkazuje na `https://3dfox.cz/sitemap-index.xml`, meta `index, follow`. |
 | Obsah testů | Každá stránka ve všech jazycích vrací 200, konzole bez chyb, `lang`/`canonical`/`hreflang` + `x-default`, přepínač jazyka vede na odpovídající stránku, e-shop podle jazyka (`target=_blank`, `rel=noopener`), unikátní title a description, `/` → `/cs/`, 404 s odkazy na všechny jazyky, sitemap s alternativami, robots.txt, llms.txt, JSON-LD je platný JSON, favicon a OG obrázek, glyfy Space Grotesk, zúžení a roztažení hlavičky, mobilní menu (aria-expanded, fokus, Escape), skip link, 3D se při `prefers-reduced-motion` nenačte, s WebGL se načte, na mobilu až po první interakci, bez vodorovného přetečení na 375 px ve všech jazycích, CLS < 0,1. |
 | Písmo | Space Grotesk obsahuje všechny znaky ě š č ř ž ý á í é ů ú ť ď ň ľ ĺ ŕ ô ä ö ü ß (malá i velká písmena). Ověřeno testem v prohlížeči: šířka znaku je stejná při záloze serif i monospace. |
 | Kontrast (výpočet WCAG) | `#1D1D1B` na `#F6F7F3` 15,7; `#4B514B` na `#F6F7F3` 7,6; `#1D1D1B` na `#63B521` 6,6; `#1D1D1B` na `#7BC83F` 8,2; `#0A66B5` na `#F6F7F3` 5,5; `#3B7313` na `#F6F7F3` 5,4; `#188EF0` na `#F6F7F3` 3,2 (jen UI a velký text); `#737B73` na `#F6F7F3` 4,1 (okraje prvků); bílá na `#121412` 18,5; `#63B521` na `#121412` 7,2; `#B8BFB8` na `#121412` 9,9; `#B8BFB8` na `#1D211D` 8,7; `#1D1D1B` na `#B8DD9B` 11,1; `#5C4300` na `#FFF3C4` 8,4. |
 | Vizuální kontrola 375, 768 a 1440 px | Zkontrolováno ve screenshotech v `docs/screenshots/faze-0/`. Při kontrole jsem opravil tři vady: hamburger byl vidět i na desktopu, nadpis hero byl příliš velký a na 375 px stránka přetékala do šířky (čísla v pásu důvěry a dlouhá německá slova). |
 | Nasazení s podsložkou | Build s `base` `/3dfox/`: všechny odkazy, assety a přesměrování obsahují `/3dfox/`. |
+| GitHub Pages (repozitář `pro-kop/3dfox`) | Workflow „Náhled na GitHub Pages“ prošel (build, kontroly, testy, nasazení). Ověřeno na https://pro-kop.github.io/3dfox/: `/3dfox/` → `/cs/`, `/cs/`, `/de/auftragsfertigung/`, `robots.txt` a `llms.txt` vrací 200, neexistující stránka 404, `noindex` a canonical na náhledovou doménu. |
 
 **Lighthouse 13.6.0** (mobil, výchozí simulované omezení, nainstalovaný Chrome headless; produkční build `PUBLIC_INDEXING=true`, lokální náhled):
 
@@ -122,7 +128,7 @@ Postup k výsledku:
 - **Lighthouse na skutečném hostingu**: měřeno jen lokálně proti `astro preview`. Na GitHub Pages a Webglobe se výsledky můžou lišit podle komprese a cache.
 - **Plynulost 60 fps** a chování 3D na skutečných mobilech: ověřeno jen v Chrome na desktopu a emulací šířky 375 px.
 - **Safari a Firefox**: testy běží jen v Google Chrome.
-- **Workflow GitHub Pages** se nespustil. Kód není pushnutý a v nastavení Pages je zatím „Deploy from a branch“.
+- **Vestavěný běh GitHubu „pages build and deployment“** (nasazení přímo z větve přes Jekyll) při prvním pushi selhal. Náhled nasazuje vlastní workflow; pokud se vestavěný běh objevuje dál, je potřeba v Settings → Pages nechat zdroj „GitHub Actions“.
 - **Ručně se čtečkou obrazovky** stránka zkontrolovaná není. Pokrývají ji jen automatické testy (aria atributy, fokus, skip link).
 - **Odkazy na Heureka**: weby vrací automatickému klientovi 403, URL tedy nejsou ověřené. Trusted Shops vrací 200, Instagram `3dfoxsk` se nepodařilo načíst (curl bez odpovědi).
 - **`https://www.3dfoxshop.com/`** neodpovídá (DNS). Odkaz je nastavený podle pokynu, přesměrování zajistíte vy.
@@ -132,7 +138,6 @@ Postup k výsledku:
 - Hosting Webglobe servíruje `…/index.html` pro URL zakončené lomítkem a `404.html` pro neexistující stránky (běžné u Apache, neověřeno na konkrétním hostingu).
 - Kořen `/` přesměrovává okamžitý meta refresh. Pro produkci doporučuji skutečný 301 v `.htaccess` (až při nasazení).
 - Runner `ubuntu-latest` na GitHubu má nainstalovaný Google Chrome (Playwright `channel: 'chrome'`).
-- V hero je cívka s přírubami, i když hlavní produkt je refill (bez cívky). Modrý pásek na návinu odkazuje na pásky refillu.
 
 ## Rozhodnutí
 
@@ -171,7 +176,7 @@ Technická rozhodnutí bez dopadu na obsah:
   - „Průměrná doba dodání 1,8 dne“ (z e-shopu),
   - otevírací dobu pobočky,
   - parametry kroužků (počet lekcí, délka, věk).
-- **Nadpis hero:** „Filament vyrábíme sami. Ve vlastní výrobě v Liberci.“ je moje formulace postavená na faktech ze zdrojů. Prosím o schválení.
+- **Nadpis hero:** „Filament vyrábíme sami. Ve vlastní výrobě v Liberci.“ je pracovní formulace postavená na faktech ze zdrojů; texty se budou řešit později.
 
 ## Otevřené otázky a `[DOPLNIT]`
 
@@ -186,15 +191,20 @@ Technická rozhodnutí bez dopadu na obsah:
 - Adresa pobočky v JSON-LD smí být.
 - Náhled na GitHub Pages: push do `pro-kop/3dfox`.
 
-**Zbývající otázka:**
-1. **Logo:** dodaný `3dfox-logo.svg` je logo „FOX FILAMENTS“. Pro web jsem použil logo „3D FOX“ z 3dfox.cz. Je to správně? Máte jeho zdrojová data ve vektoru?
+- Logo: na webu zůstává „3D FOX“ z 3dfox.cz (potvrzeno).
 
-## Návrhy na další fáze
+## Otevřené věci do dalších fází (zadání Jana)
 
-- Obsah podstránek (robotika, kurzy, zakázková výroba, servis, kontakt, GDPR) ze stávajících webů.
+1. **Fáze 1 – grafika:** hned na začátku barevnost 60/30/10 podle zadání fáze 0 (světlá 60 %, zelená 30 %, modrá 10 % na tlačítka a CTA) a celkový vizuál postavený na reálných fotkách místo ilustrací.
+2. **Dodání reálných fotek** (výroba filamentu, pobočka, tým, kurzy) – dodá Jan.
+3. **Obsah samotných podstránek webu.**
+4. **Právní informace** – až ke konci fází (ochrana osobních údajů; obchodní podmínky byly z webu vypuštěny).
+
+## Další návrhy
+
 - Přihlášky na kurzy a poptávkové formuláře (vyžaduje výběr externí služby, rozhodne Jan).
 - Při nasazení na Webglobe: přesměrování 301 ze starých URL podle `docs/url-inventura.md` a `.htaccess` pro `/` → `/cs/`.
-- Doplnit fotky výroby (nahradit `ImagePlaceholder` komponentou `<Image>` z `astro:assets`).
+- Po dodání fotek nahradit `ImagePlaceholder` komponentou `<Image>` z `astro:assets`.
 - Optimalizace 3D: sdílený buffer pro vlákno místo přestavby geometrie každý snímek. Změřit na slabém mobilu.
 - Výběr Git-based CMS. Obsah je na to připravený (JSON se schématy v `src/content.config.ts`).
 - Analytika a cookies lišta (rozhodne Jan).

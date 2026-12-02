@@ -167,10 +167,10 @@ Po založení projektu je ověř a uprav podle skutečného `package.json`.
 - 2026-12-02 – Obsah oddělený od kódu – zákazník bude texty později upravovat sám, CMS se vybere později.
 - 2026-12-02 – Hero se skutečným 3D (Three.js) a statickým záložním obrázkem – výrazný technický dojem bez ztráty přístupnosti.
 - ~~2026-12-02 – Barvy: sekundární `#57ab1f`, akcent `#0086FF` – zadání od Jana.~~ Nahrazeno rozhodnutím níže.
-- 2026-12-02 – Barvy převzaté z e-shopu a loga: konverzní `#63B521` (jen s tmavým textem `#1D1D1B`, 6,6 : 1; hover `#7BC83F`), akcent `#188EF0` (jen velký text, ikony a UI prvky; pro text a odkazy `#0A66B5`, 5,5 : 1), zelený text `#3B7313` (5,4 : 1), pozadí `#F6F7F3`, text `#1D1D1B`, tlumený text `#4B514B`, tmavé sekce `#121412`. Vše v `src/styles/global.css` – aby se web vizuálně nelišil od e-shopu (Jan).
+- 2026-12-02 – Odstíny barev převzaté z e-shopu a loga: zelená `#63B521`, modrá `#188EF0` (Jan). **Role barev (upřesnění Jana, platí od fáze 1): poměr 60/30/10 – světlá je hlavní barva (60 %), zelená doplňková (30 %), modrá je akcent (10 %) pro tlačítka a CTA.** Kontrast: bílý text na `#188EF0` má 3,4 : 1, tedy jen pro velký/tučný text (od cca 19 px tučně), jinak tmavší modrá (např. `#0B6DC2`, 5,3 : 1); bílý text na zelené nikdy (2,6 : 1). Implementace fáze 0 (`src/styles/global.css`) tomu neodpovídá – CTA jsou zelená a modrá je jen v odkazech; opraví fáze 1.
 - 2026-12-02 – Zaoblení: tlačítka 10 px (jako e-shop), karty 12 px, velké panely 24 px.
-- 2026-12-02 – Hover efekty: tlačítka zesvětlí/vyplní, posunou se o 1 px nahoru a šipka o 3 px doprava; textové odkazy podtržení vykreslené zleva; karty se zvednou o 4 px, okraj zezelená a pod kurzorem svítí zelená stopa; ikony se natočí. Vše 150–600 ms s `ease-out-expo`, při `prefers-reduced-motion` vypnuto.
-- 2026-12-02 – Logo webu je „3D FOX“ z 3dfox.cz (`src/assets/logo/`); dodaný `3dfox-logo.svg` je logo FOX FILAMENTS (použit jen jako zdroj značky pro favicon).
+- 2026-12-02 – Hover efekty (fáze 0, k revizi ve fázi 1): tlačítka zesvětlí/vyplní, posunou se o 1 px nahoru a šipka o 3 px doprava; textové odkazy podtržení vykreslené zleva; karty se zvednou o 4 px, okraj zezelená a pod kurzorem svítí zelená stopa; ikony se natočí. Vše 150–600 ms s `ease-out-expo`, při `prefers-reduced-motion` vypnuto.
+- 2026-12-02 – Logo webu je „3D FOX“ z 3dfox.cz (`src/assets/logo/`), potvrzeno Janem; dodaný `3dfox-logo.svg` je logo FOX FILAMENTS (použit jen jako zdroj značky pro favicon).
 - 2026-12-02 – E-shopy: `cs` 3dfoxshop.cz, `sk` shop.3dfox.sk, `de` 3dfoxshop.de, `en` 3dfoxshop.com (doména zatím neodpovídá, přesměrování zajistí zákazník) – Jan.
 - 2026-12-02 – Stránky Robotika a Kurzy a školení jen v `cs`; v `sk`, `de`, `en` se nezobrazují ani v menu – Jan.
 - 2026-12-02 – Stránka Obchodní podmínky vypuštěna (web nic neprodává, e-shop má vlastní VOP); Ochrana osobních údajů zůstává – Jan.
@@ -178,6 +178,7 @@ Po založení projektu je ověř a uprav podle skutečného `package.json`.
 - 2026-12-02 – Sociální sítě stejné pro všechny jazyky: FB 3dfoxcz, IG 3dfoxcz, IG 3dfoxsk; social proof: Heureka.cz (cs), Heureka.sk (sk), Trusted Shops (de) – Jan.
 - 2026-12-02 – Počet barevných variant: „25+“ – Jan.
 - 2026-12-02 – Chybějící fotky: wireframe s popisem `[DOPLNIT: …]` (`ImagePlaceholder`) s pevným poměrem stran – Jan dodá fotky později.
+- 2026-12-02 – Vizuální směr (Jan): web staví na reálných fotkách zakomponovaných do layoutu; žádné kreslené/„AI“ ilustrace. Grafika fáze 0 (kreslený záložní obrázek hero, obrysové ikony, procedurální 3D hero) tomu neodpovídá a řeší se ve fázi 1.
 - 2026-12-02 – Jazykové routování: mapa stránek v `src/i18n/routes.ts`, kořen `/` přesměruje meta refreshem (statický hosting neumí 301 bez konfigurace serveru); pokud stránka v jazyce chybí, přepínač vede na homepage jazyka.
 - 2026-12-02 – `trailingSlash: 'always'` + `build.format: 'directory'` – každá stránka je `…/index.html`, funguje na Webglobe i GitHub Pages bez přepisovacích pravidel.
 - 2026-12-02 – Náhled konceptu na GitHub Pages (`pro-kop/3dfox`) přes GitHub Actions, vždy `noindex`.
