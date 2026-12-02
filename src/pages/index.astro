@@ -1,0 +1,24 @@
+---
+/**
+ * Kořen webu přesměruje na výchozí jazyk /cs/ (bez detekce jazyka prohlížeče).
+ * Statický hosting neumí 301 bez serverové konfigurace, proto okamžitý meta refresh.
+ * Na produkci (Webglobe) lze později doplnit skutečné 301 přesměrování.
+ */
+import { href, absoluteUrl } from '../i18n/url';
+const target = href('/cs/');
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D FOX</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={absoluteUrl('/cs/')} />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+  </head>
+  <body>
+    <a href={target}>3D FOX – pokračovat na web</a>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+---
+import { locales } from '../../i18n/routes';
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+const { locale } = Astro.params;
+---
+
+<html lang={locale}>
+  <head>
+    <title>test</title>
+  </head>
+  <body>{locale}</body>
+</html>
