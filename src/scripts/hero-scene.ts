@@ -89,7 +89,19 @@ function createPrintPath(turns: number, pointsPerTurn: number, height: number): 
   return new CatmullRomCurve3(points, false, 'centripetal');
 }
 
-export function initHeroScene({ canvas, container, lite, onReady }: HeroSceneOptions): () => void {
+/** Krátké uvolnění hlavního vlákna mezi náročnými kroky (kratší „long tasks“). */
+const yieldToMain = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+/**
+ * Sestaví scénu a spustí vykreslování. Pokud WebGL nejde vytvořit, vyhodí výjimku
+ * a volající ponechá statický záložní obrázek.
+ */
+export async function initHeroScene({
+  canvas,
+  container,
+  lite,
+  onReady,
+}: HeroSceneOptions): Promise<() => void> {
   const renderer = new WebGLRenderer({
     canvas,
     antialias: !lite,
@@ -163,6 +175,8 @@ export function initHeroScene({ canvas, container, lite, onReady }: HeroSceneOpt
   strap.rotation.x = Math.PI / 2;
   spool.add(strap);
 
+  await yieldToMain();
+
   // --- Tisková podložka a tryska --------------------------------------------
   const plate = new Mesh(
     track(new CylinderGeometry(1.45, 1.45, 0.1, lite ? 48 : 96)),
@@ -208,6 +222,8 @@ export function initHeroScene({ canvas, container, lite, onReady }: HeroSceneOpt
   const printed = new Mesh(printGeo, printMat);
   printGroup.add(printed);
   const indicesPerSegment = radialSegments * 6;
+
+  await yieldToMain();
 
   // --- Vlákno z cívky k trysce (přestavuje se každý snímek) ------------------
   const strandMat = track(new MeshStandardMaterial({ color: COLORS.brand, roughness: 0.35 }));
@@ -263,6 +279,10 @@ export function initHeroScene({ canvas, container, lite, onReady }: HeroSceneOpt
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);
   resize();
+
+  // shadery se přeloží asynchronně (KHR_parallel_shader_compile), bez blokování stránky
+  updateStrand(0);
+  await renderer.compileAsync(scene, camera);
 
   // --- Smyčka ----------------------------------------------------------------
   let running = false;

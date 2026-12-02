@@ -234,14 +234,9 @@ const ctas = [
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function hasWebGL(): boolean {
-    try {
-      const test = document.createElement('canvas');
-      return Boolean(test.getContext('webgl2') ?? test.getContext('webgl'));
-    } catch {
-      return false;
-    }
-  }
+  // Levná kontrola bez vytváření testovacího WebGL kontextu;
+  // pokud kontext nepůjde vytvořit, initHeroScene vyhodí chybu a zůstane záložní obrázek.
+  const hasWebGL = 'WebGLRenderingContext' in window;
 
   function whenIdle(callback: () => void) {
     if ('requestIdleCallback' in window) {
@@ -251,25 +246,43 @@ const ctas = [
     }
   }
 
+  /**
+   * Odlehčená (mobilní) verze: 3D se spustí až po první interakci uživatele
+   * (scroll, dotyk, klávesa). Vytvoření WebGL kontextu a překlad shaderů jsou na
+   * slabších telefonech drahé a při načtení by blokovaly hlavní vlákno;
+   * do té doby je vidět statický záložní obrázek.
+   */
+  function afterFirstInteraction(callback: () => void) {
+    const events = ['pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel'] as const;
+    const run = () => {
+      events.forEach((name) => window.removeEventListener(name, run));
+      callback();
+    };
+    events.forEach((name) => window.addEventListener(name, run, { once: true, passive: true }));
+  }
+
   function start() {
-    if (!hero || !visual || !canvas || reducedMotion || !hasWebGL()) return;
+    if (!hero || !visual || !canvas || reducedMotion || !hasWebGL) return;
     const lite = window.matchMedia('(max-width: 63.99rem), (pointer: coarse)').matches;
-    whenIdle(() => {
-      import('../../scripts/hero-scene')
-        .then(({ initHeroScene }) => {
-          initHeroScene({
-            canvas,
-            container: hero,
-            lite,
-            onReady: () => {
-              visual.dataset['3d'] = 'ready';
-            },
+    const schedule = lite ? afterFirstInteraction : (cb: () => void) => cb();
+    schedule(() =>
+      whenIdle(() => {
+        import('../../scripts/hero-scene')
+          .then(({ initHeroScene }) =>
+            initHeroScene({
+              canvas,
+              container: hero,
+              lite,
+              onReady: () => {
+                visual.dataset['3d'] = 'ready';
+              },
+            }),
+          )
+          .catch(() => {
+            // 3D se nenačetlo – zůstává statický záložní obrázek
           });
-        })
-        .catch(() => {
-          // 3D se nenačetlo – zůstává statický záložní obrázek
-        });
-    });
+      }),
+    );
   }
 
   // 3D a těžké skripty až po zobrazení hlavního obsahu

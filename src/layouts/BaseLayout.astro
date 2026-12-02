@@ -6,6 +6,9 @@ import Footer from '../components/layout/Footer.astro';
 import { getUi } from '../i18n/content';
 import { getLanguageNames } from '../i18n/languages';
 import type { Locale, PageId } from '../i18n/routes';
+// Preload písma (latin + latin-ext kvůli diakritice) – bez přeskládání textu po načtení (CLS).
+import fontLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import fontLatinExt from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-ext-wght-normal.woff2?url';
 
 interface Props {
   locale: Locale;
@@ -29,6 +32,8 @@ const pageTitle = fullTitle ? title : `${title} | 3D FOX`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontLatinExt} as="font" type="font/woff2" crossorigin />
     <Seo
       locale={locale}
       pageId={pageId}

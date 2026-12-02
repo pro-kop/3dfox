@@ -294,3 +294,15 @@ test('homepage: kumulativní posun layoutu (CLS) < 0,1', async ({ page }) => {
   const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
   expect(cls).toBeLessThan(0.1);
 });
+
+test('mobil: 3D se načte až po první interakci, do té doby statický obrázek', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(local('/cs/'));
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(2000);
+  const visual = page.locator('[data-hero-visual]');
+  await expect(visual).not.toHaveAttribute('data-3d', 'ready');
+  await expect(page.locator('[data-hero-fallback]')).toBeVisible();
+  await page.mouse.wheel(0, 200);
+  await expect(visual).toHaveAttribute('data-3d', 'ready', { timeout: 15_000 });
+});

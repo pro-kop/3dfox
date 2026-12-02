@@ -7,12 +7,12 @@
     "headingAccent": "In our own production in Liberec.",
     "text": "Precision we keep an eye on. Quality we stand behind. PLA and PETG filament, custom 3D printing and 3D printer service.",
     "primary": {
-      "label": "Custom manufacturing",
-      "target": "zakazkova-vyroba"
+      "label": "E-shop",
+      "target": "eshop"
     },
     "secondary": {
-      "label": "Contact",
-      "target": "kontakt"
+      "label": "Custom manufacturing",
+      "target": "zakazkova-vyroba"
     },
     "sceneLabel": "Animation: a 3D FOX filament spool unwinding filament that prints a model layer by layer.",
     "fallbackAlt": "3D FOX filament spool whose filament prints a model layer by layer.",

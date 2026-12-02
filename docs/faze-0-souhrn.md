@@ -19,7 +19,7 @@ Funkční kostra webu 3dfox.cz ve 4 jazycích s hlavičkou, patičkou, technick�
 | `package.json`, `package-lock.json` | Závislosti a skripty (`dev`, `build`, `preview`, `check`, `lint`, `format`, `format:check`, `test`). |
 | `astro.config.ts` | Statický výstup, `site`/`base` z prostředí, `trailingSlash: 'always'`, `build.format: 'directory'`, i18n, sitemap s jazykovými alternativami. |
 | `tsconfig.json`, `eslint.config.js`, `.prettierrc.json`, `.prettierignore`, `.gitattributes`, `.gitignore`, `.env.example` | TypeScript strict, lint, formát, konce řádků LF, popis proměnných prostředí. |
-| `playwright.config.ts`, `tests/smoke.spec.ts` | 83 smoke testů proti náhledu buildu (nainstalovaný Chrome). |
+| `playwright.config.ts`, `tests/smoke.spec.ts` | 84 smoke testů proti náhledu buildu (nainstalovaný Chrome). |
 | `src/i18n/routes.ts` | Jediné místo s mapou stránek a slugů mezi jazyky + pomocné funkce. |
 | `src/i18n/url.ts`, `links.ts`, `content.ts`, `languages.ts` | Odkazy s ohledem na `base`, cíle odkazů z obsahu, načítání obsahu, názvy jazyků. |
 | `src/config/site.ts`, `src/config/env.ts` | Firma, e-shopy po jazycích, recenze, sociální sítě; přepínač indexace. |
@@ -85,14 +85,32 @@ Web přebírá barvy a zaoblení. Písmo zůstává Space Grotesk podle CLAUDE.m
 | `npm run check` (`astro check`) | 0 errors, 0 warnings, 0 hints (38 souborů). |
 | `npm run lint` | Bez chyb. |
 | `npm run build` | 24 stránek, bez chyb a varování. |
-| `npm run test` – výchozí build (noindex) | 83 passed. |
-| `npm run test` – build pro GitHub Pages (`PUBLIC_BASE_PATH=/3dfox/`) | 83 passed. |
+| `npm run test` – výchozí build (noindex) | 84 passed. |
+| `npm run test` – build pro GitHub Pages (`PUBLIC_BASE_PATH=/3dfox/`) | 84 passed. |
 | `npm run test` – produkční build (`PUBLIC_INDEXING=true`) | 83 passed; `robots.txt` povoluje vše a odkazuje na `https://3dfox.cz/sitemap-index.xml`, meta `index, follow`. |
-| Obsah testů | Každá stránka ve všech jazycích vrací 200, konzole bez chyb, `lang`/`canonical`/`hreflang` + `x-default`, přepínač jazyka vede na odpovídající stránku, e-shop podle jazyka (`target=_blank`, `rel=noopener`), unikátní title a description, `/` → `/cs/`, 404 s odkazy na všechny jazyky, sitemap s alternativami, robots.txt, llms.txt, JSON-LD je platný JSON, favicon a OG obrázek, glyfy Space Grotesk, zúžení a roztažení hlavičky, mobilní menu (aria-expanded, fokus, Escape), skip link, 3D se při `prefers-reduced-motion` nenačte, s WebGL se načte, bez vodorovného přetečení na 375 px ve všech jazycích, CLS < 0,1. |
+| Obsah testů | Každá stránka ve všech jazycích vrací 200, konzole bez chyb, `lang`/`canonical`/`hreflang` + `x-default`, přepínač jazyka vede na odpovídající stránku, e-shop podle jazyka (`target=_blank`, `rel=noopener`), unikátní title a description, `/` → `/cs/`, 404 s odkazy na všechny jazyky, sitemap s alternativami, robots.txt, llms.txt, JSON-LD je platný JSON, favicon a OG obrázek, glyfy Space Grotesk, zúžení a roztažení hlavičky, mobilní menu (aria-expanded, fokus, Escape), skip link, 3D se při `prefers-reduced-motion` nenačte, s WebGL se načte, na mobilu až po první interakci, bez vodorovného přetečení na 375 px ve všech jazycích, CLS < 0,1. |
 | Písmo | Space Grotesk obsahuje všechny znaky ě š č ř ž ý á í é ů ú ť ď ň ľ ĺ ŕ ô ä ö ü ß (malá i velká písmena). Ověřeno testem v prohlížeči: šířka znaku je stejná při záloze serif i monospace. |
 | Kontrast (výpočet WCAG) | `#1D1D1B` na `#F6F7F3` 15,7; `#4B514B` na `#F6F7F3` 7,6; `#1D1D1B` na `#63B521` 6,6; `#1D1D1B` na `#7BC83F` 8,2; `#0A66B5` na `#F6F7F3` 5,5; `#3B7313` na `#F6F7F3` 5,4; `#188EF0` na `#F6F7F3` 3,2 (jen UI a velký text); `#737B73` na `#F6F7F3` 4,1 (okraje prvků); bílá na `#121412` 18,5; `#63B521` na `#121412` 7,2; `#B8BFB8` na `#121412` 9,9; `#B8BFB8` na `#1D211D` 8,7; `#1D1D1B` na `#B8DD9B` 11,1; `#5C4300` na `#FFF3C4` 8,4. |
 | Vizuální kontrola 375, 768 a 1440 px | Zkontrolováno ve screenshotech v `docs/screenshots/faze-0/`. Při kontrole jsem opravil tři vady: hamburger byl vidět i na desktopu, nadpis hero byl příliš velký a na 375 px stránka přetékala do šířky (čísla v pásu důvěry a dlouhá německá slova). |
 | Nasazení s podsložkou | Build s `base` `/3dfox/`: všechny odkazy, assety a přesměrování obsahují `/3dfox/`. |
+
+**Lighthouse 13.6.0** (mobil, výchozí simulované omezení, nainstalovaný Chrome headless; produkční build `PUBLIC_INDEXING=true`, lokální náhled):
+
+| Stránka | Performance | Accessibility | Best Practices | SEO | Poznámka |
+|---|---|---|---|---|---|
+| `/cs/` | 100 / 100 | 100 | 100 | 100 | TBT 34–35 ms, LCP 0,9 s, CLS 0 |
+| `/sk/` | 100 / 100 | 100 | 100 | 100 | TBT 0–24 ms, LCP 0,9 s, CLS 0 |
+| `/de/` | 100 / 100 | 100 | 100 | 100 | TBT 24–25 ms, LCP 0,9 s, CLS 0 |
+| `/en/` | 100 / 100 | 100 | 100 | 100 | TBT 22–24 ms, LCP 0,9 s, CLS 0 |
+| `/cs/robotika/`, `/sk/kontakt/`, `/de/datenschutz/`, `/en/3d-printer-service/` | 100 | 100 | 100 | 100 | |
+
+Postup k výsledku:
+- První měření homepage dalo Performance 85–88, Accessibility 96 a SEO 69. SEO bylo nízké kvůli výchozímu noindex.
+- Kontrast štítků `[DOPLNIT]` jsem opravil tak, že animace fotek mění jen měřítko, ne průhlednost.
+- TBT 490 ms jsem snížil rozdělením inicializace GSAP do kratších úloh, asynchronním překladem shaderů (`compileAsync`) a zrušením testovacího WebGL kontextu.
+- Na mobilu se 3D spouští až po první interakci uživatele.
+- Posun layoutu po výměně písma (CLS 0,078) odstranil preload písma.
+- Náhled buildu s noindex má SEO 66–69. To je záměr: audit „is-crawlable“ selže kvůli noindex.
 
 **Screenshoty** (`docs/screenshots/faze-0/`):
 - homepage `cs`, `sk`, `de`, `en` a stránka `cs/robotika`, vždy na 375, 768 a 1440 px (celá stránka),
@@ -101,7 +119,7 @@ Web přebírá barvy a zaoblení. Písmo zůstává Space Grotesk podle CLAUDE.m
 
 ## Neověřeno
 
-- **Lighthouse** (cíl: Performance ≥ 90, Accessibility ≥ 95, SEO 100) se nespouštěl. Lighthouse není nainstalovaný a pokyn byl nic neinstalovat. Řešení: buď povolit jednorázové `npx lighthouse` (stáhne se do mezipaměti npm, nic globálního), nebo změřit PageSpeed Insights na náhledu na GitHub Pages.
+- **Lighthouse na skutečném hostingu**: měřeno jen lokálně proti `astro preview`. Na GitHub Pages a Webglobe se výsledky můžou lišit podle komprese a cache.
 - **Plynulost 60 fps** a chování 3D na skutečných mobilech: ověřeno jen v Chrome na desktopu a emulací šířky 375 px.
 - **Safari a Firefox**: testy běží jen v Google Chrome.
 - **Workflow GitHub Pages** se nespustil. Kód není pushnutý a v nastavení Pages je zatím „Deploy from a branch“.
@@ -162,12 +180,14 @@ Technická rozhodnutí bez dopadu na obsah:
 - `cs`: věková skupina kroužku 3D tisku, délka a obsah online kurzu Fusion 360 (`src/content/home/cs.json`).
 - Úvodní text všech zástupných podstránek ve všech jazycích (`src/content/pages/*/*.json`). Obsah stránek přijde v dalších fázích.
 
-**Otázky:**
-1. **GitHub Pages:** v nastavení repozitáře je potřeba přepnout Settings → Pages → Source z „Deploy from a branch“ na **„GitHub Actions“**. Workflow je připravený. Při volbě „main / root“ by GitHub servíroval zdrojové soubory, ne sestavený web. Push udělám až na tvůj pokyn.
-2. **Lighthouse:** smím jednorázově spustit `npx lighthouse` (stáhne balíček do mezipaměti npm, nic globálního)? Jinak změřím PageSpeed Insights na náhledu.
-3. **Hero CTA v `de` a `en`:** zadání počítalo s tím, že tam e-shop není. Teď existuje (`de`), resp. je plánovaný (`en`). Ponechat „Zakázková výroba + Kontakt“, nebo dát E-shop jako hlavní tlačítko?
-4. **Logo:** dodaný `3dfox-logo.svg` je logo „FOX FILAMENTS“. Pro web jsem použil logo „3D FOX“ z 3dfox.cz. Je to správně? Máte jeho zdrojová data ve vektoru?
-5. **Data v JSON-LD:** smí tam být adresa pobočky? Je převzatá z fox-filaments.cz a zadání nezakazuje ji uvést v datech, jen v patičce.
+**Vyřešené otázky (Jan, 2026-12-02):**
+- Lighthouse spuštěn (výsledky výše).
+- Hero CTA v `de` a `en`: E-shop + Zakázková výroba.
+- Adresa pobočky v JSON-LD smí být.
+- Náhled na GitHub Pages: push do `pro-kop/3dfox`.
+
+**Zbývající otázka:**
+1. **Logo:** dodaný `3dfox-logo.svg` je logo „FOX FILAMENTS“. Pro web jsem použil logo „3D FOX“ z 3dfox.cz. Je to správně? Máte jeho zdrojová data ve vektoru?
 
 ## Návrhy na další fáze
 

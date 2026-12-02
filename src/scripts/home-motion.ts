@@ -107,12 +107,12 @@ function initStory() {
     });
     const media = step.querySelector('figure');
     if (media && step.getBoundingClientRect().top > window.innerHeight) {
+      // jen měřítko – průhlednost by snižovala kontrast textů ve wireframu
       gsap.fromTo(
         media,
-        { scale: 0.94, opacity: 0.4 },
+        { scale: 0.94 },
         {
           scale: 1,
-          opacity: 1,
           ease: 'none',
           scrollTrigger: { trigger: step, start: 'top 95%', end: 'top 55%', scrub: 0.4 },
         },
@@ -121,11 +121,25 @@ function initStory() {
   });
 }
 
-export function initHomeMotion() {
+const yieldToMain = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+function whenIdle(): Promise<void> {
+  return new Promise((resolve) => {
+    if ('requestIdleCallback' in window)
+      window.requestIdleCallback(() => resolve(), { timeout: 1500 });
+    else setTimeout(resolve, 200);
+  });
+}
+
+/** Inicializace po částech v nečinnosti prohlížeče – bez dlouhých blokujících úloh. */
+export async function initHomeMotion() {
   initSpotlight();
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  await whenIdle();
   gsap.registerPlugin(ScrollTrigger);
   initReveals();
+  await yieldToMain();
   initCounters();
+  await yieldToMain();
   initStory();
 }

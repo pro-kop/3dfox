@@ -174,10 +174,13 @@ Po založení projektu je ověř a uprav podle skutečného `package.json`.
 - 2026-12-02 – E-shopy: `cs` 3dfoxshop.cz, `sk` shop.3dfox.sk, `de` 3dfoxshop.de, `en` 3dfoxshop.com (doména zatím neodpovídá, přesměrování zajistí zákazník) – Jan.
 - 2026-12-02 – Stránky Robotika a Kurzy a školení jen v `cs`; v `sk`, `de`, `en` se nezobrazují ani v menu – Jan.
 - 2026-12-02 – Stránka Obchodní podmínky vypuštěna (web nic neprodává, e-shop má vlastní VOP); Ochrana osobních údajů zůstává – Jan.
-- 2026-12-02 – Hero CTA: `cs` Kurzy a kroužky + E-shop, `sk` E-shop + Zakázková výroba, `de`/`en` Zakázková výroba + Kontakt – Jan / zadání.
+- 2026-12-02 – Hero CTA: `cs` Kurzy a kroužky + E-shop, `sk`/`de`/`en` E-shop + Zakázková výroba – Jan.
 - 2026-12-02 – Sociální sítě stejné pro všechny jazyky: FB 3dfoxcz, IG 3dfoxcz, IG 3dfoxsk; social proof: Heureka.cz (cs), Heureka.sk (sk), Trusted Shops (de) – Jan.
 - 2026-12-02 – Počet barevných variant: „25+“ – Jan.
 - 2026-12-02 – Chybějící fotky: wireframe s popisem `[DOPLNIT: …]` (`ImagePlaceholder`) s pevným poměrem stran – Jan dodá fotky později.
 - 2026-12-02 – Jazykové routování: mapa stránek v `src/i18n/routes.ts`, kořen `/` přesměruje meta refreshem (statický hosting neumí 301 bez konfigurace serveru); pokud stránka v jazyce chybí, přepínač vede na homepage jazyka.
 - 2026-12-02 – `trailingSlash: 'always'` + `build.format: 'directory'` – každá stránka je `…/index.html`, funguje na Webglobe i GitHub Pages bez přepisovacích pravidel.
 - 2026-12-02 – Náhled konceptu na GitHub Pages (`pro-kop/3dfox`) přes GitHub Actions, vždy `noindex`.
+- 2026-12-02 – 3D hero na mobilu (odlehčená verze) se spouští až po první interakci (scroll, dotyk, klávesa); do té doby statický obrázek. Na desktopu po načtení stránky v nečinnosti prohlížeče. Důvod: vytvoření WebGL kontextu a překlad shaderů blokovaly hlavní vlákno (Lighthouse mobil 85–88 → 100).
+- 2026-12-02 – Preload písma Space Grotesk (latin + latin-ext) – bez posunu layoutu po výměně písma (CLS 0,078 → 0).
+- 2026-12-02 – Adresa pobočky (Srbská 497, Liberec) smí být v JSON-LD, v patičce ne – Jan.

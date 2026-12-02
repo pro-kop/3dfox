@@ -7,12 +7,12 @@
     "headingAccent": "In eigener Produktion in Liberec.",
     "text": "Präzision, die wir überwachen. Qualität, für die wir einstehen. PLA- und PETG-Filamente, 3D-Druck im Auftrag und Service für 3D-Drucker.",
     "primary": {
-      "label": "Auftragsfertigung",
-      "target": "zakazkova-vyroba"
+      "label": "Shop",
+      "target": "eshop"
     },
     "secondary": {
-      "label": "Kontakt",
-      "target": "kontakt"
+      "label": "Auftragsfertigung",
+      "target": "zakazkova-vyroba"
     },
     "sceneLabel": "Animation: eine 3D-FOX-Filamentspule, von der sich das Filament abwickelt und ein Modell Schicht für Schicht druckt.",
     "fallbackAlt": "3D-FOX-Filamentspule, deren Filament ein Modell Schicht für Schicht druckt.",
