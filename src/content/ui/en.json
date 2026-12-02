@@ -1,0 +1,36 @@
+{
+  "languageName": "English",
+  "skipToContent": "Skip to content",
+  "homeLinkLabel": "3D FOX – home page",
+  "mainNavLabel": "Main navigation",
+  "nav": {
+    "home": "Home",
+    "robotika": "Robotics",
+    "zakazkova-vyroba": "Custom manufacturing",
+    "kurzy": "Courses and training",
+    "servis": "3D printer service",
+    "kontakt": "Contact",
+    "gdpr": "Privacy policy"
+  },
+  "eshop": "E-shop",
+  "newTab": "opens in a new tab",
+  "menuOpen": "Open menu",
+  "menuClose": "Close menu",
+  "languageSwitcherLabel": "Language",
+  "footer": {
+    "claim": "Bridging the gap between hobby and professional.",
+    "navHeading": "Website",
+    "legalHeading": "Information",
+    "socialHeading": "Follow us",
+    "aiAssistants": "For AI assistants",
+    "languageHeading": "Language",
+    "operator": "Operator"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "heading": "This page didn't print.",
+    "text": "The page you are looking for does not exist or has been moved. Continue to the home page in one of our languages:",
+    "homeLink": "Home page"
+  },
+  "placeholderNote": "Page content is being prepared."
+}

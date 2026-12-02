@@ -1,0 +1,160 @@
+---
+/**
+ * Přepínač jazyka – vede vždy na stejnou stránku v jiném jazyce
+ * (pokud tam stránka neexistuje, na homepage daného jazyka).
+ *
+ * variant="dropdown": tlačítko s rozbalovacím seznamem (hlavička na desktopu)
+ * variant="list":     vodorovný seznam odkazů (mobilní menu, patička)
+ */
+import Icon from '../ui/Icon.astro';
+import { locales, switchPath, type Locale, type PageId } from '../../i18n/routes';
+import { href } from '../../i18n/url';
+import type { Ui } from '../../i18n/content';
+
+interface Props {
+  locale: Locale;
+  pageId?: PageId;
+  ui: Ui;
+  /** Názvy jazyků v jejich vlastním jazyce */
+  languageNames: Record<Locale, string>;
+  variant: 'dropdown' | 'list';
+  id: string;
+  class?: string;
+}
+
+const { locale, pageId, ui, languageNames, variant, id, class: className } = Astro.props;
+
+const items = locales.map((l) => ({
+  locale: l,
+  href: href(pageId ? switchPath(pageId, l) : `/${l}/`),
+  name: languageNames[l],
+  current: l === locale,
+}));
+---
+
+{variant === 'dropdown' ? (
+  <div class:list={['lang-dropdown relative', className]} data-lang-dropdown>
+    <button
+      type="button"
+      class="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-btn)] px-3 text-sm font-semibold uppercase transition-colors hover:bg-ink/5"
+      aria-expanded="false"
+      aria-controls={id}
+      data-lang-toggle
+    >
+      <Icon name="globe" size={18} />
+      <span class="sr-only">{ui.languageSwitcherLabel}: </span>
+      <span>{locale}</span>
+      <Icon name="chevron-down" size={16} class="lang-chevron" />
+    </button>
+    <ul
+      id={id}
+      class="lang-menu absolute right-0 top-full mt-2 min-w-44 rounded-[var(--radius-card)] border border-line bg-surface p-1.5 shadow-[var(--shadow-float)]"
+      hidden
+    >
+      {items.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            hreflang={item.locale}
+            lang={item.locale}
+            aria-current={item.current ? 'true' : undefined}
+            class="flex items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-surface-2 aria-[current=true]:font-bold"
+          >
+            <span>{item.name}</span>
+            <span class="text-xs uppercase text-ink-muted">{item.locale}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+) : (
+  <nav aria-label={ui.languageSwitcherLabel} class={className}>
+    <ul class="flex flex-wrap gap-2">
+      {items.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            hreflang={item.locale}
+            lang={item.locale}
+            aria-current={item.current ? 'true' : undefined}
+            class="lang-pill inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-btn)] border px-3 text-sm font-semibold"
+          >
+            <span class="uppercase">{item.locale}</span>
+            <span class="font-normal">{item.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .lang-chevron {
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+  [aria-expanded='true'] .lang-chevron {
+    transform: rotate(180deg);
+  }
+  .lang-pill {
+    border-color: var(--color-line-strong);
+    transition:
+      background-color var(--duration-base) var(--ease-out-expo),
+      color var(--duration-base) var(--ease-out-expo);
+  }
+  .lang-pill:hover {
+    background-color: rgb(29 29 27 / 0.06);
+  }
+  .lang-pill[aria-current='true'] {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+  :global(.on-dark) .lang-pill {
+    border-color: rgb(255 255 255 / 0.45);
+  }
+  :global(.on-dark) .lang-pill:hover {
+    background-color: rgb(255 255 255 / 0.1);
+  }
+  :global(.on-dark) .lang-pill[aria-current='true'] {
+    background-color: var(--color-on-dark);
+    border-color: var(--color-on-dark);
+    color: var(--color-dark);
+  }
+</style>
+
+<script>
+  function initLangDropdowns() {
+    document.querySelectorAll<HTMLElement>('[data-lang-dropdown]').forEach((root) => {
+      const toggle = root.querySelector<HTMLButtonElement>('[data-lang-toggle]');
+      const menu = toggle
+        ? document.getElementById(toggle.getAttribute('aria-controls') ?? '')
+        : null;
+      if (!toggle || !menu) return;
+
+      const setOpen = (open: boolean) => {
+        toggle.setAttribute('aria-expanded', String(open));
+        menu.hidden = !open;
+      };
+
+      toggle.addEventListener('click', () => {
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      root.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      document.addEventListener('click', (event) => {
+        if (event.target instanceof Node && !root.contains(event.target)) setOpen(false);
+      });
+      root.addEventListener('focusout', (event) => {
+        if (event.relatedTarget instanceof Node && !root.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      });
+    });
+  }
+
+  initLangDropdowns();
+</script>

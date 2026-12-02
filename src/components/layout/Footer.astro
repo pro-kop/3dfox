@@ -1,0 +1,168 @@
+---
+/**
+ * Patička: logo + claim, navigace, informace (GDPR, e-shop, llms.txt), sociální sítě,
+ * přepínač jazyka, © rok a název firmy. Bez kontaktů, adresy a newsletteru (zadání fáze 0).
+ */
+import LogoOutline from '../../assets/logo/3dfox-logo-outline.svg';
+import Icon from '../ui/Icon.astro';
+import ExternalLabel from '../ui/ExternalLabel.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { company, eshopByLocale, socialLinks } from '../../config/site';
+import { hasPage, navPageIds, type Locale, type PageId } from '../../i18n/routes';
+import { href, pageHref } from '../../i18n/url';
+import type { Ui } from '../../i18n/content';
+
+interface Props {
+  locale: Locale;
+  pageId?: PageId;
+  ui: Ui;
+  languageNames: Record<Locale, string>;
+}
+
+const { locale, pageId, ui, languageNames } = Astro.props;
+const eshop = eshopByLocale[locale];
+const navItems = navPageIds
+  .filter((id) => hasPage(id, locale))
+  .map((id) => ({ href: pageHref(id, locale), label: ui.nav[id] }));
+const year = new Date().getFullYear();
+---
+
+<footer class="on-dark bg-dark text-on-dark">
+  <div class="container-site py-16 lg:py-20">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div class="flex flex-col gap-5">
+        <a href={pageHref('home', locale)} class="footer-logo w-fit" aria-label={ui.homeLinkLabel}>
+          <LogoOutline aria-hidden="true" focusable="false" />
+        </a>
+        <p class="max-w-xs text-lg leading-snug text-on-dark-muted">{ui.footer.claim}</p>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">{ui.footer.navHeading}</h2>
+        <ul class="flex flex-col gap-1">
+          {navItems.map((item) => (
+            <li>
+              <a href={item.href} class="footer-link">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">{ui.footer.legalHeading}</h2>
+        <ul class="flex flex-col gap-1">
+          <li>
+            <a href={pageHref('gdpr', locale)} class="footer-link">
+              {ui.nav.gdpr}
+            </a>
+          </li>
+          {eshop && (
+            <li>
+              <a href={eshop} target="_blank" rel="noopener" class="footer-link" data-eshop-link>
+                {ui.eshop}
+                <Icon name="external" size={14} />
+                <ExternalLabel text={ui.newTab} />
+              </a>
+            </li>
+          )}
+          <li>
+            <a href={href('/llms.txt')} class="footer-link">
+              {ui.footer.aiAssistants}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-8">
+        <div>
+          <h2 class="footer-heading">{ui.footer.socialHeading}</h2>
+          <ul class="flex flex-wrap gap-2">
+            {socialLinks.map((s) => (
+              <li>
+                <a href={s.url} target="_blank" rel="noopener" class="social-link" data-social-link>
+                  <Icon name={s.network} size={20} />
+                  <span>{s.label.replace(/^(Facebook|Instagram) /, '')}</span>
+                  <span class="sr-only">
+                    {s.network === 'facebook' ? 'Facebook' : 'Instagram'} ({ui.newTab})
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">{ui.footer.languageHeading}</h2>
+          <LanguageSwitcher
+            locale={locale}
+            pageId={pageId}
+            ui={ui}
+            languageNames={languageNames}
+            variant="list"
+            id="lang-menu-footer"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-on-dark-muted sm:flex-row sm:justify-between">
+      <p>
+        © {year} {company.legalName}
+      </p>
+      <p>
+        {ui.footer.operator}: {company.legalName}, IČO {company.companyId}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-logo :global(svg) {
+    display: block;
+    height: 3.5rem;
+    width: auto;
+  }
+  .footer-heading {
+    margin-bottom: 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+  }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    color: var(--color-on-dark);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 85%;
+    background-repeat: no-repeat;
+    transition: background-size var(--duration-base) var(--ease-out-expo);
+  }
+  .footer-link:hover {
+    background-size: 100% 1px;
+  }
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.85rem;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: var(--radius-btn);
+    font-size: 0.9375rem;
+    transition:
+      background-color var(--duration-base) var(--ease-out-expo),
+      border-color var(--duration-base) var(--ease-out-expo),
+      color var(--duration-base) var(--ease-out-expo);
+  }
+  .social-link:hover {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-ink);
+  }
+</style>

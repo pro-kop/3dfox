@@ -1,0 +1,143 @@
+{
+  "title": "3D FOX | Filament aus eigener Produktion, 3D-Druck und Service",
+  "description": "PLA- und PETG-Filamente aus eigener Produktion in Liberec (Tschechien). 3D-Druck im Auftrag und Service für 3D-Drucker.",
+  "hero": {
+    "eyebrow": "Hergestellt in Tschechien",
+    "heading": "Unser Filament stellen wir selbst her.",
+    "headingAccent": "In eigener Produktion in Liberec.",
+    "text": "Präzision, die wir überwachen. Qualität, für die wir einstehen. PLA- und PETG-Filamente, 3D-Druck im Auftrag und Service für 3D-Drucker.",
+    "primary": {
+      "label": "Auftragsfertigung",
+      "target": "zakazkova-vyroba"
+    },
+    "secondary": {
+      "label": "Kontakt",
+      "target": "kontakt"
+    },
+    "sceneLabel": "Animation: eine 3D-FOX-Filamentspule, von der sich das Filament abwickelt und ein Modell Schicht für Schicht druckt.",
+    "fallbackAlt": "3D-FOX-Filamentspule, deren Filament ein Modell Schicht für Schicht druckt.",
+    "scrollHint": "Zum Inhalt scrollen"
+  },
+  "trust": {
+    "heading": "Zahlen, die für sich sprechen",
+    "items": [
+      {
+        "value": 43000,
+        "suffix": " kg+",
+        "label": "produziertes Filament",
+        "source": "https://fox-filaments.cz/ (počítadlo „vyrobených kg“)"
+      },
+      {
+        "value": 20000,
+        "suffix": "+",
+        "label": "zufriedene Kunden",
+        "source": "https://fox-filaments.cz/ (počítadlo)"
+      },
+      {
+        "value": 25,
+        "suffix": "+",
+        "label": "Farbvarianten",
+        "source": "https://fox-filaments.cz/filamenty/ (FAQ „více než 25“, potvrzeno Janem 2026-12-02)"
+      },
+      {
+        "text": "± 0,03 mm",
+        "label": "Durchmessergenauigkeit",
+        "source": "https://fox-filaments.cz/filamenty/ (průměr 1,75 mm, tolerance ± 0,03 mm)"
+      }
+    ]
+  },
+  "production": {
+    "eyebrow": "Eigene Produktion",
+    "heading": "Vom Granulat zur Spule",
+    "text": "Unsere PLA- und PETG-Filamente produzieren wir in Liberec, jede Charge durchläuft eine Qualitätskontrolle. Wir kennen die Bedürfnisse von Druckern – wir drucken selbst.",
+    "steps": [
+      {
+        "title": "Hochwertiges Granulat",
+        "text": "Wir verwenden hochwertige Granulate. Das Ergebnis ist ein Filament ohne Blasen.",
+        "imageNote": "[DOPLNIT: Foto Granulat]"
+      },
+      {
+        "title": "Produktion unter Aufsicht",
+        "text": "Ein kontinuierlicher Produktionsprozess unter ständiger Aufsicht.",
+        "imageNote": "[DOPLNIT: Foto Produktionslinie]"
+      },
+      {
+        "title": "Lasermessung des Durchmessers",
+        "text": "Ein Lasersensor misst den Durchmesser von 1,75 mm mit einer Toleranz von ± 0,03 mm in Echtzeit. Wird die Toleranz überschritten, stoppt die Linie sofort.",
+        "imageNote": "[DOPLNIT: Foto Lasersensor]"
+      },
+      {
+        "title": "Refill-Verpackung",
+        "text": "Keine unnötigen Einwegspulen. Das Refill wird mit drei Bändern fixiert und mit Silikagel vakuumverpackt.",
+        "imageNote": "[DOPLNIT: Foto Refill-Verpackung]"
+      }
+    ],
+    "cta": {
+      "label": "Filamente im Shop",
+      "target": "eshop"
+    }
+  },
+  "services": {
+    "eyebrow": "Was wir für Sie tun",
+    "heading": "Wir sind mehr als nur Filamenthersteller",
+    "items": [
+      {
+        "target": "zakazkova-vyroba",
+        "title": "Auftragsfertigung",
+        "text": "Reverse Engineering, Entwicklung und Herstellung von Bauteilen durch 3D-Druck für Alltag und Industrie.",
+        "icon": "gear",
+        "cta": "Mehr zur Auftragsfertigung"
+      },
+      {
+        "target": "servis",
+        "title": "3D-Drucker-Service",
+        "text": "Wartung, Reparaturen, Upgrades und Beratung für die meisten gängigen 3D-Drucker.",
+        "icon": "wrench",
+        "cta": "Mehr zum Service"
+      },
+      {
+        "target": "eshop",
+        "title": "Shop",
+        "text": "Filamente, 3D-Drucker, Ersatzteile und Zubehör.",
+        "icon": "cart",
+        "cta": "Zum Shop"
+      }
+    ]
+  },
+  "eshop": {
+    "eyebrow": "Shop",
+    "heading": "Direkt beim Hersteller kaufen",
+    "text": "Filamente von 3D FOX finden Sie in unserem deutschen Onlineshop zusammen mit 3D-Druckern, Ersatzteilen und Zubehör.",
+    "points": [
+      "Filament direkt vom Hersteller",
+      "Refill kompatibel mit Bambu Lab AMS",
+      "Keine unnötigen Einwegspulen"
+    ],
+    "cta": "Zum Shop",
+    "reviewsLabel": "Bewertungen bei Trusted Shops"
+  },
+  "about": {
+    "eyebrow": "Lokale Marke",
+    "heading": "Hinter der Marke 3D FOX stehen Menschen",
+    "text": "Unser Sitz ist in Liberec (Tschechien). In unserer Filiale zeigen wir Ihnen 3D-Drucker und alle Farbvarianten unserer Filamente und beraten Sie gern.",
+    "points": [
+      "Filiale in Liberec, geöffnet Mo–Fr 8–16 Uhr",
+      "Vorführung von 3D-Druck und allen Filamentfarben",
+      "Service und Wartung von 3D-Druckern vor Ort"
+    ],
+    "imageNote": "[DOPLNIT: Foto Team oder Filiale]",
+    "partnersHeading": "Zu unseren langjährigen Partnern gehören"
+  },
+  "finalCta": {
+    "heading": "Haben Sie ein Projekt oder einen Drucker, der repariert werden muss?",
+    "text": "Melden Sie sich bei uns – wir beraten Sie gern.",
+    "primary": {
+      "label": "Kontakt aufnehmen",
+      "target": "kontakt"
+    },
+    "secondary": {
+      "label": "Auftragsfertigung",
+      "target": "zakazkova-vyroba"
+    }
+  }
+}

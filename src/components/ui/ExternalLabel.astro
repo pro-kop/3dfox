@@ -1,0 +1,9 @@
+---
+/** Skrytý text pro čtečky u odkazů, které se otevírají v nové kartě. */
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<span class="sr-only"> ({text})</span>

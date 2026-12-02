@@ -1,0 +1,36 @@
+{
+  "languageName": "Deutsch",
+  "skipToContent": "Zum Inhalt springen",
+  "homeLinkLabel": "3D FOX – Startseite",
+  "mainNavLabel": "Hauptnavigation",
+  "nav": {
+    "home": "Start",
+    "robotika": "Robotik",
+    "zakazkova-vyroba": "Auftragsfertigung",
+    "kurzy": "Kurse und Schulungen",
+    "servis": "3D-Drucker-Service",
+    "kontakt": "Kontakt",
+    "gdpr": "Datenschutz"
+  },
+  "eshop": "Shop",
+  "newTab": "öffnet sich in einem neuen Tab",
+  "menuOpen": "Menü öffnen",
+  "menuClose": "Menü schließen",
+  "languageSwitcherLabel": "Sprache",
+  "footer": {
+    "claim": "Wir verkürzen die Distanz zwischen Hobby und Professionalität.",
+    "navHeading": "Website",
+    "legalHeading": "Informationen",
+    "socialHeading": "Folgen Sie uns",
+    "aiAssistants": "Für KI-Assistenten",
+    "languageHeading": "Sprache",
+    "operator": "Betreiber"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "heading": "Diese Seite wurde nicht gedruckt.",
+    "text": "Die gesuchte Seite existiert nicht oder wurde verschoben. Weiter zur Startseite in einer der Sprachen:",
+    "homeLink": "Startseite"
+  },
+  "placeholderNote": "Der Inhalt dieser Seite wird vorbereitet."
+}

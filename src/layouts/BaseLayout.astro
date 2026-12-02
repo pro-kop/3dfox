@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import Seo from '../components/layout/Seo.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { getUi } from '../i18n/content';
+import { getLanguageNames } from '../i18n/languages';
+import type { Locale, PageId } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  pageId?: PageId;
+  /** Titulek bez názvu značky – ta se doplní automaticky. */
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** Celý titulek bez doplnění značky (homepage). */
+  fullTitle?: boolean;
+}
+
+const { locale, pageId, title, description, noindex, fullTitle = false } = Astro.props;
+const ui = await getUi(locale);
+const languageNames = await getLanguageNames();
+const pageTitle = fullTitle ? title : `${title} | 3D FOX`;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo
+      locale={locale}
+      pageId={pageId}
+      title={pageTitle}
+      description={description}
+      noindex={noindex}
+    />
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#obsah" class="skip-link">
+      {ui.skipToContent}
+    </a>
+    <Header locale={locale} pageId={pageId} ui={ui} languageNames={languageNames} />
+    <main id="obsah" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer locale={locale} pageId={pageId} ui={ui} languageNames={languageNames} />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-btn);
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+    font-weight: 600;
+    transform: translateY(-200%);
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+</style>

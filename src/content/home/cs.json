@@ -1,0 +1,209 @@
+{
+  "title": "3D FOX | Filamenty z vlastní výroby, 3D tisk, kurzy a servis",
+  "description": "Filamenty PLA a PETG vyrábíme sami v Liberci. Zakázkový 3D tisk, servis 3D tiskáren, kurzy 3D tisku a kroužky robotiky.",
+  "hero": {
+    "eyebrow": "Vyrobeno v Česku",
+    "heading": "Filament vyrábíme sami.",
+    "headingAccent": "Ve vlastní výrobě v Liberci.",
+    "text": "Přesnost, kterou si hlídáme. Kvalita, za kterou ručíme. Filamenty PLA a PETG, zakázkový 3D tisk, servis tiskáren a kurzy pro malé i velké.",
+    "primary": {
+      "label": "Kurzy a kroužky",
+      "target": "kurzy"
+    },
+    "secondary": {
+      "label": "E-shop",
+      "target": "eshop"
+    },
+    "sceneLabel": "Animace: cívka filamentu 3D FOX, ze které se odvíjí vlákno a tiskne model vrstvu po vrstvě.",
+    "fallbackAlt": "Cívka filamentu 3D FOX, ze které vlákno tiskne model vrstvu po vrstvě.",
+    "scrollHint": "Posunout na obsah"
+  },
+  "trust": {
+    "heading": "Čísla za nás mluví jasně",
+    "items": [
+      {
+        "value": 43000,
+        "suffix": " kg+",
+        "label": "vyrobeného filamentu",
+        "source": "https://fox-filaments.cz/ (počítadlo „vyrobených kg“)"
+      },
+      {
+        "value": 20000,
+        "suffix": "+",
+        "label": "spokojených zákazníků",
+        "source": "https://fox-filaments.cz/ (počítadlo)"
+      },
+      {
+        "value": 25,
+        "suffix": "+",
+        "label": "barevných variant",
+        "source": "https://fox-filaments.cz/filamenty/ (FAQ „více než 25“, potvrzeno Janem 2026-12-02)"
+      },
+      {
+        "text": "± 0,03 mm",
+        "label": "přesnost průměru vlákna",
+        "source": "https://fox-filaments.cz/filamenty/ (průměr 1,75 mm, tolerance ± 0,03 mm)"
+      }
+    ]
+  },
+  "production": {
+    "eyebrow": "Vlastní výroba",
+    "heading": "Od granulátu po cívku",
+    "text": "Filamenty PLA a PETG vyrábíme v Liberci a každá šarže prochází kontrolou kvality. Známe potřeby tiskařů – sami tiskneme.",
+    "steps": [
+      {
+        "title": "Kvalitní granulát",
+        "text": "Vycházíme z vysoce kvalitních granulátů. Výsledkem je vlákno bez bublin.",
+        "imageNote": "[DOPLNIT: fotka granulátu]"
+      },
+      {
+        "title": "Výroba pod dohledem",
+        "text": "Plynulý proces výroby pod neustálým dohledem, od prototypových po funkční díly.",
+        "imageNote": "[DOPLNIT: fotka výrobní linky]"
+      },
+      {
+        "title": "Laserové měření průměru",
+        "text": "Průměr 1,75 mm s tolerancí ± 0,03 mm měří laserový senzor v reálném čase. Při překročení tolerance se linka okamžitě zastaví.",
+        "imageNote": "[DOPLNIT: fotka laserového senzoru]"
+      },
+      {
+        "title": "Refill balení",
+        "text": "Žádné zbytečné jednorázové cívky. Refill stáhneme třemi páskami a vakuově zabalíme se silikagelem proti vlhkosti.",
+        "imageNote": "[DOPLNIT: fotka balení refillu]"
+      }
+    ],
+    "cta": {
+      "label": "Filamenty v e-shopu",
+      "target": "eshop"
+    }
+  },
+  "services": {
+    "eyebrow": "Co pro vás uděláme",
+    "heading": "Jsme víc než jen výrobci filamentu",
+    "items": [
+      {
+        "target": "robotika",
+        "title": "Robotika",
+        "text": "Kroužky robotiky LEGO a VEX pro děti od 6 let. Logické myšlení, spolupráce v týmu a soutěže.",
+        "icon": "robot",
+        "cta": "Více o robotice"
+      },
+      {
+        "target": "zakazkova-vyroba",
+        "title": "Zakázková výroba",
+        "text": "Reverzní inženýrství, vývoj a výroba dílů 3D tiskem pro běžný život i průmysl.",
+        "icon": "gear",
+        "cta": "Více o zakázkové výrobě"
+      },
+      {
+        "target": "kurzy",
+        "title": "Kurzy a školení",
+        "text": "Základy 3D tisku nebo modelování ve Fusion 360. Individuálně i ve skupině.",
+        "icon": "school",
+        "cta": "Více o kurzech"
+      },
+      {
+        "target": "servis",
+        "title": "Servis tiskáren",
+        "text": "Servis tiskáren po celé ČR. Údržba, opravy, upgrade a poradenství.",
+        "icon": "wrench",
+        "cta": "Více o servisu"
+      }
+    ]
+  },
+  "courses": {
+    "eyebrow": "Kurzy a kroužky",
+    "heading": "Naučte se tisknout, modelovat i stavět roboty",
+    "text": "Sdílíme zkušenosti z oblasti 3D tisku formou atraktivních kurzů a zábavných kroužků. Na věku nezáleží!",
+    "items": [
+      {
+        "title": "Kroužek LEGO: RoboQuest",
+        "audience": "Pro děti z 1. stupně ZŠ (6–11 let)",
+        "facts": [
+          "14 navazujících lekcí po 90 minutách",
+          "Stavebnice LEGO Education SPIKE",
+          "Dva zkušení lektoři na každé lekci"
+        ],
+        "target": "robotika"
+      },
+      {
+        "title": "Kroužek VEX: RoboQuest",
+        "audience": "Pro děti od 11 let",
+        "facts": [
+          "14 navazujících lekcí po 120 minutách",
+          "Roboti VEX IQ",
+          "Možnost účasti v soutěžích"
+        ],
+        "target": "robotika"
+      },
+      {
+        "title": "Kroužek 3D tisku",
+        "audience": "[DOPLNIT: pro jaký věk]",
+        "facts": [
+          "Vytváření jednoduchých 3D modelů",
+          "Obsluha 3D tiskárny",
+          "Vytištěné výrobky si děti odnesou domů"
+        ],
+        "target": "robotika"
+      },
+      {
+        "title": "Základy 3D tisku pro začátečníky",
+        "audience": "Pro úplné začátečníky",
+        "facts": [
+          "2 hodiny plné informací a praxe",
+          "Individuálně nebo ve skupině",
+          "Spotřební materiál je v ceně kurzu"
+        ],
+        "target": "kurzy"
+      },
+      {
+        "title": "Online kurz modelování ve Fusion 360",
+        "audience": "Pro mírně pokročilé",
+        "facts": ["Online", "[DOPLNIT: délka a obsah kurzu]"],
+        "target": "kurzy"
+      }
+    ],
+    "cta": {
+      "label": "Vybrat kurz nebo kroužek",
+      "target": "kurzy"
+    }
+  },
+  "eshop": {
+    "eyebrow": "E-shop",
+    "heading": "Nakupujte přímo u výrobce",
+    "text": "Filamenty 3D FOX najdete v našem e-shopu spolu s 3D tiskárnami, náhradními díly a příslušenstvím.",
+    "points": [
+      "Filament přímo od výrobce z Liberce",
+      "Refill kompatibilní s AMS Bambu Lab",
+      "Osobní odběr na pobočce v Liberci",
+      "Průměrná doba dodání 1,8 dne"
+    ],
+    "cta": "Přejít do e-shopu",
+    "reviewsLabel": "Ověřené recenze na Heureka.cz"
+  },
+  "about": {
+    "eyebrow": "Lokální značka",
+    "heading": "Za značkou 3D FOX stojí lidé",
+    "text": "Sídlíme v Liberci, nedaleko průmyslové zóny Sever. Na pobočce vám ukážeme 3D tiskárny i všechny barevné varianty filamentů a rádi poradíme.",
+    "points": [
+      "Pobočka v Liberci, otevřeno po–pá 8–16 h",
+      "Osobní odběr objednávek z e-shopu",
+      "Ukázky 3D tisku a všech barev filamentů",
+      "Servis a údržba tiskáren na místě"
+    ],
+    "imageNote": "[DOPLNIT: fotka týmu nebo pobočky]",
+    "partnersHeading": "Mezi naše dlouhodobé partnery patří"
+  },
+  "finalCta": {
+    "heading": "Máte projekt, tiskárnu k opravě nebo chuť se naučit tisknout?",
+    "text": "Ozvěte se nám, rádi poradíme. FOX vám poradí!",
+    "primary": {
+      "label": "Kontaktujte nás",
+      "target": "kontakt"
+    },
+    "secondary": {
+      "label": "Přejít do e-shopu",
+      "target": "eshop"
+    }
+  }
+}

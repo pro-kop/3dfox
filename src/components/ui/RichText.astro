@@ -1,0 +1,13 @@
+---
+/**
+ * Vypíše text z obsahu a viditelně zvýrazní chybějící podklady `[DOPLNIT: …]`.
+ */
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const parts = text.split(/(\[DOPLNIT[^\]]*\])/g).filter((p) => p !== '');
+---
+
+{parts.map((part) => (part.startsWith('[DOPLNIT') ? <span class="todo">{part}</span> : part))}

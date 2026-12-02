@@ -1,14 +1,30 @@
 ---
-import { locales } from '../../i18n/routes';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getHomeContent } from '../../i18n/content';
+import { locales, type Locale } from '../../i18n/routes';
+
 export function getStaticPaths() {
-  return locales.map((locale) => ({ params: { locale } }));
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
 }
-const { locale } = Astro.params;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const home = await getHomeContent(locale);
 ---
 
-<html lang={locale}>
-  <head>
-    <title>test</title>
-  </head>
-  <body>{locale}</body>
-</html>
+<BaseLayout
+  locale={locale}
+  pageId="home"
+  title={home.title}
+  description={home.description}
+  fullTitle
+>
+  <section class="pt-[calc(var(--header-height)+4rem)] pb-24">
+    <div class="container-site">
+      <h1 class="text-display font-bold">{home.hero.heading}</h1>
+    </div>
+  </section>
+</BaseLayout>

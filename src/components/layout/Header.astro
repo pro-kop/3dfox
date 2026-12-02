@@ -1,0 +1,422 @@
+---
+/**
+ * Sticky hlavička. Na začátku stránky přes celou šířku; po odscrollování se plynule
+ * zúží ze stran do středu na plovoucí lištu se zaoblením a rozostřením pozadí.
+ * Na mobilu hamburger s menu přes celou obrazovku.
+ */
+import Logo from '../../assets/logo/3dfox-logo.svg';
+import Icon from '../ui/Icon.astro';
+import ExternalLabel from '../ui/ExternalLabel.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { eshopByLocale } from '../../config/site';
+import { hasPage, navPageIds, type Locale, type PageId } from '../../i18n/routes';
+import { pageHref } from '../../i18n/url';
+import type { Ui } from '../../i18n/content';
+
+interface Props {
+  locale: Locale;
+  pageId?: PageId;
+  ui: Ui;
+  languageNames: Record<Locale, string>;
+}
+
+const { locale, pageId, ui, languageNames } = Astro.props;
+const eshop = eshopByLocale[locale];
+const navItems = navPageIds
+  .filter((id) => hasPage(id, locale))
+  .map((id) => ({ id, href: pageHref(id, locale), label: ui.nav[id], current: id === pageId }));
+---
+
+<div class="header-sentinel" data-header-sentinel aria-hidden="true"></div>
+<header class="site-header" data-header data-scrolled="false" data-menu-open="false">
+  <div class="header-bar">
+    <div class="header-inner">
+      <a href={pageHref('home', locale)} class="header-logo" aria-label={ui.homeLinkLabel}>
+        <Logo aria-hidden="true" focusable="false" />
+      </a>
+
+      <nav aria-label={ui.mainNavLabel} class="hidden lg:block">
+        <ul class="flex items-center gap-1 xl:gap-2">
+          {navItems.map((item) => (
+            <li>
+              <a href={item.href} class="nav-link" aria-current={item.current ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <LanguageSwitcher
+          locale={locale}
+          pageId={pageId}
+          ui={ui}
+          languageNames={languageNames}
+          variant="dropdown"
+          id="lang-menu-desktop"
+          class="hidden lg:block"
+        />
+        {eshop && (
+          <a
+            href={eshop}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary hidden min-h-11 py-2 sm:inline-flex"
+            data-eshop-link
+          >
+            <Icon name="cart" size={18} />
+            {ui.eshop}
+            <ExternalLabel text={ui.newTab} />
+          </a>
+        )}
+        <button
+          type="button"
+          class="menu-toggle lg:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-menu-toggle
+        >
+          <span class="sr-only" data-menu-label-open>
+            {ui.menuOpen}
+          </span>
+          <span class="sr-only" data-menu-label-close hidden>
+            {ui.menuClose}
+          </span>
+          <span class="menu-toggle-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu lg:hidden" data-mobile-menu>
+    <div class="mobile-menu-inner container-site">
+      <nav aria-label={ui.mainNavLabel}>
+        <ul class="flex flex-col gap-1">
+          {navItems.map((item, index) => (
+            <li class="mobile-item" style={`--i: ${index}`}>
+              <a
+                href={item.href}
+                class="mobile-link"
+                aria-current={item.current ? 'page' : undefined}
+              >
+                <span>{item.label}</span>
+                <Icon name="arrow-right" size={22} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="mobile-item mt-8 flex flex-col gap-6" style={`--i: ${navItems.length}`}>
+        {eshop && (
+          <a
+            href={eshop}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary w-full"
+            data-eshop-link
+          >
+            <Icon name="cart" size={18} />
+            {ui.eshop}
+            <ExternalLabel text={ui.newTab} />
+            <Icon name="external" size={16} class="btn-icon" />
+          </a>
+        )}
+        <LanguageSwitcher
+          locale={locale}
+          pageId={pageId}
+          ui={ui}
+          languageNames={languageNames}
+          variant="list"
+          id="lang-menu-mobile"
+        />
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header-sentinel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 24px;
+    pointer-events: none;
+  }
+
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .header-bar {
+    position: relative;
+    z-index: 2;
+    margin-inline: auto;
+    margin-top: 0;
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid transparent;
+    border-bottom-color: var(--color-line);
+    border-radius: 0;
+    background-color: rgb(246 247 243 / 0.82);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    pointer-events: auto;
+    transition:
+      max-width var(--duration-slow) var(--ease-out-expo),
+      margin-top var(--duration-slow) var(--ease-out-expo),
+      border-radius var(--duration-slow) var(--ease-out-expo),
+      border-color var(--duration-slow) var(--ease-out-expo),
+      box-shadow var(--duration-slow) var(--ease-out-expo),
+      background-color var(--duration-slow) var(--ease-out-expo);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--header-height);
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+    transition: padding var(--duration-slow) var(--ease-out-expo);
+  }
+
+  /* Plovoucí stav po odscrollování */
+  .site-header[data-scrolled='true'][data-menu-open='false'] .header-bar {
+    max-width: min(70rem, calc(100% - 1.5rem));
+    margin-top: 0.75rem;
+    border-color: rgb(29 29 27 / 0.08);
+    border-radius: var(--radius-card);
+    background-color: rgb(246 247 243 / 0.72);
+    box-shadow: var(--shadow-float);
+  }
+  .site-header[data-scrolled='true'][data-menu-open='false'] .header-inner {
+    padding-inline: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  }
+
+  .header-logo {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 6px;
+  }
+  .header-logo :global(svg) {
+    display: block;
+    height: 2.75rem;
+    width: auto;
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+  .header-logo:hover :global(svg) {
+    transform: scale(1.04);
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-btn);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-ink);
+    transition: background-color var(--duration-base) var(--ease-out-expo);
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.45rem;
+    height: 2px;
+    background-color: var(--color-brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .nav-link[aria-current='page'] {
+    font-weight: 700;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-btn);
+    color: var(--color-ink);
+  }
+  .menu-toggle-lines {
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 16px;
+  }
+  .menu-toggle-lines span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition:
+      transform var(--duration-base) var(--ease-out-expo),
+      opacity var(--duration-fast) linear;
+  }
+  .menu-toggle-lines span:nth-child(1) {
+    top: 0;
+  }
+  .menu-toggle-lines span:nth-child(2) {
+    top: 7px;
+  }
+  .menu-toggle-lines span:nth-child(3) {
+    top: 14px;
+  }
+  [aria-expanded='true'] .menu-toggle-lines span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  [aria-expanded='true'] .menu-toggle-lines span:nth-child(2) {
+    opacity: 0;
+  }
+  [aria-expanded='true'] .menu-toggle-lines span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Mobilní menu přes celou obrazovku – odkrytí kruhem od hamburgeru */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow-y: auto;
+    padding-top: calc(var(--header-height) + 1.5rem);
+    padding-bottom: 2rem;
+    background-color: var(--color-bg);
+    visibility: hidden;
+    pointer-events: none;
+    clip-path: circle(0 at calc(100% - 2.6rem) 2.25rem);
+    transition:
+      clip-path var(--duration-slow) var(--ease-in-out-quart),
+      visibility 0s linear var(--duration-slow);
+  }
+  .site-header[data-menu-open='true'] .mobile-menu {
+    visibility: visible;
+    pointer-events: auto;
+    clip-path: circle(150% at calc(100% - 2.6rem) 2.25rem);
+    transition:
+      clip-path var(--duration-slow) var(--ease-in-out-quart),
+      visibility 0s linear 0s;
+  }
+  .mobile-item {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity var(--duration-base) var(--ease-out-expo),
+      transform var(--duration-base) var(--ease-out-expo);
+  }
+  .site-header[data-menu-open='true'] .mobile-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(150ms + var(--i, 0) * 50ms);
+  }
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .mobile-link :global(svg) {
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+  .mobile-link:hover :global(svg) {
+    transform: translateX(4px);
+  }
+  .mobile-link[aria-current='page'] {
+    color: var(--color-brand-ink);
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const sentinel = document.querySelector<HTMLElement>('[data-header-sentinel]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+
+  // Zúžení hlavičky: sentinel nahoře stránky; jakmile zmizí z výřezu, lišta „odpluje“.
+  if (header && sentinel) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) header.dataset.scrolled = String(!entry.isIntersecting);
+    });
+    observer.observe(sentinel);
+  }
+
+  if (header && toggle && menu) {
+    const labelOpen = toggle.querySelector<HTMLElement>('[data-menu-label-open]');
+    const labelClose = toggle.querySelector<HTMLElement>('[data-menu-label-close]');
+    const desktop = window.matchMedia('(min-width: 64rem)');
+
+    const focusables = () =>
+      [toggle, ...menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter(
+        (el) => el.offsetParent !== null || el === toggle,
+      );
+
+    const setOpen = (open: boolean) => {
+      header.dataset.menuOpen = String(open);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (labelOpen) labelOpen.hidden = open;
+      if (labelClose) labelClose.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) {
+        menu.querySelector<HTMLElement>('a[href]')?.focus({ preventScroll: true });
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (header.dataset.menuOpen !== 'true') return;
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggle.focus();
+        return;
+      }
+      if (event.key === 'Tab') {
+        const items = focusables();
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!first || !last) return;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

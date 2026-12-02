@@ -1,0 +1,36 @@
+{
+  "languageName": "Čeština",
+  "skipToContent": "Přeskočit na obsah",
+  "homeLinkLabel": "3D FOX – úvodní stránka",
+  "mainNavLabel": "Hlavní navigace",
+  "nav": {
+    "home": "Úvod",
+    "robotika": "Robotika",
+    "zakazkova-vyroba": "Zakázková výroba",
+    "kurzy": "Kurzy a školení",
+    "servis": "Servis tiskáren",
+    "kontakt": "Kontakt",
+    "gdpr": "Ochrana osobních údajů"
+  },
+  "eshop": "E-shop",
+  "newTab": "otevře se v nové kartě",
+  "menuOpen": "Otevřít menu",
+  "menuClose": "Zavřít menu",
+  "languageSwitcherLabel": "Jazyk",
+  "footer": {
+    "claim": "Zkracujeme vzdálenost mezi hobby a profi.",
+    "navHeading": "Web",
+    "legalHeading": "Informace",
+    "socialHeading": "Sledujte nás",
+    "aiAssistants": "Pro AI asistenty",
+    "languageHeading": "Jazyk",
+    "operator": "Provozovatel"
+  },
+  "notFound": {
+    "title": "Stránka nenalezena",
+    "heading": "Tahle stránka se nevytiskla.",
+    "text": "Stránka, kterou hledáte, neexistuje nebo byla přesunuta. Pokračujte na úvodní stránku v některém z jazyků:",
+    "homeLink": "Úvodní stránka"
+  },
+  "placeholderNote": "Obsah stránky připravujeme."
+}

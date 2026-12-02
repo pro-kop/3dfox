@@ -1,0 +1,142 @@
+{
+  "title": "3D FOX | Filament from our own production, 3D printing and service",
+  "description": "PLA and PETG filament made in our own production in Liberec, Czech Republic. Custom 3D printing and 3D printer service.",
+  "hero": {
+    "eyebrow": "Made in Czechia",
+    "heading": "We make our own filament.",
+    "headingAccent": "In our own production in Liberec.",
+    "text": "Precision we keep an eye on. Quality we stand behind. PLA and PETG filament, custom 3D printing and 3D printer service.",
+    "primary": {
+      "label": "Custom manufacturing",
+      "target": "zakazkova-vyroba"
+    },
+    "secondary": {
+      "label": "Contact",
+      "target": "kontakt"
+    },
+    "sceneLabel": "Animation: a 3D FOX filament spool unwinding filament that prints a model layer by layer.",
+    "fallbackAlt": "3D FOX filament spool whose filament prints a model layer by layer.",
+    "scrollHint": "Scroll to content"
+  },
+  "trust": {
+    "heading": "The numbers speak for us",
+    "items": [
+      {
+        "value": 43000,
+        "suffix": " kg+",
+        "label": "of filament produced",
+        "source": "https://fox-filaments.cz/ (počítadlo „vyrobených kg“)"
+      },
+      {
+        "value": 20000,
+        "suffix": "+",
+        "label": "satisfied customers",
+        "source": "https://fox-filaments.cz/ (počítadlo)"
+      },
+      {
+        "value": 25,
+        "suffix": "+",
+        "label": "colour variants",
+        "source": "https://fox-filaments.cz/filamenty/ (FAQ „více než 25“, potvrzeno Janem 2026-12-02)"
+      },
+      {
+        "text": "± 0.03 mm",
+        "label": "filament diameter accuracy",
+        "source": "https://fox-filaments.cz/filamenty/ (průměr 1,75 mm, tolerance ± 0,03 mm)"
+      }
+    ]
+  },
+  "production": {
+    "eyebrow": "Own production",
+    "heading": "From granulate to spool",
+    "text": "We produce our PLA and PETG filament in Liberec and every batch goes through quality control. We know what makers need – we print ourselves.",
+    "steps": [
+      {
+        "title": "High-quality granulate",
+        "text": "We start with high-quality granulate. The result is filament without bubbles.",
+        "imageNote": "[DOPLNIT: granulate photo]"
+      },
+      {
+        "title": "Supervised production",
+        "text": "A continuous production process under constant supervision.",
+        "imageNote": "[DOPLNIT: production line photo]"
+      },
+      {
+        "title": "Laser diameter measurement",
+        "text": "A laser sensor measures the 1.75 mm diameter with a ± 0.03 mm tolerance in real time. If the tolerance is exceeded, the line stops immediately.",
+        "imageNote": "[DOPLNIT: laser sensor photo]"
+      },
+      {
+        "title": "Refill packaging",
+        "text": "No unnecessary single-use spools. Each refill is secured with three straps and vacuum-packed with silica gel.",
+        "imageNote": "[DOPLNIT: refill packaging photo]"
+      }
+    ],
+    "cta": {
+      "label": "Filament in our e-shop",
+      "target": "eshop"
+    }
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "heading": "We are more than filament makers",
+    "items": [
+      {
+        "target": "zakazkova-vyroba",
+        "title": "Custom manufacturing",
+        "text": "Reverse engineering, development and production of 3D printed parts for everyday life and industry.",
+        "icon": "gear",
+        "cta": "More about custom manufacturing"
+      },
+      {
+        "target": "servis",
+        "title": "3D printer service",
+        "text": "Maintenance, repairs, upgrades and advice for most available 3D printers.",
+        "icon": "wrench",
+        "cta": "More about service"
+      },
+      {
+        "target": "eshop",
+        "title": "E-shop",
+        "text": "Filament, 3D printers, spare parts and accessories.",
+        "icon": "cart",
+        "cta": "Go to the e-shop"
+      }
+    ]
+  },
+  "eshop": {
+    "eyebrow": "E-shop",
+    "heading": "Buy directly from the manufacturer",
+    "text": "3D FOX filament is available in our e-shop together with 3D printers, spare parts and accessories.",
+    "points": [
+      "Filament directly from the manufacturer",
+      "Refill compatible with Bambu Lab AMS",
+      "No unnecessary single-use spools"
+    ],
+    "cta": "Go to the e-shop"
+  },
+  "about": {
+    "eyebrow": "Local brand",
+    "heading": "There are people behind the 3D FOX brand",
+    "text": "We are based in Liberec, Czech Republic. At our branch we will show you 3D printers and all colour variants of our filament, and we are happy to advise.",
+    "points": [
+      "Branch in Liberec, open Mon–Fri 8 am–4 pm",
+      "Live 3D printing and all filament colours on display",
+      "On-site 3D printer service and maintenance"
+    ],
+    "imageNote": "[DOPLNIT: team or branch photo]",
+    "partnersHeading": "Our long-term partners include"
+  },
+  "finalCta": {
+    "heading": "Do you have a project or a printer that needs repair?",
+    "text": "Get in touch – we are happy to help.",
+    "primary": {
+      "label": "Contact us",
+      "target": "kontakt"
+    },
+    "secondary": {
+      "label": "Custom manufacturing",
+      "target": "zakazkova-vyroba"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+---
+/**
+ * Meta, canonical, hreflang (+ x-default na /cs/), Open Graph, Twitter karty, robots.
+ */
+import { indexingEnabled } from '../../config/site';
+import { pageAlternates, pagePath, type Locale, type PageId } from '../../i18n/routes';
+import { absoluteUrl, href } from '../../i18n/url';
+
+interface Props {
+  locale: Locale;
+  /** ID stránky z routes.ts; `undefined` = stránka mimo mapu (např. 404). */
+  pageId?: PageId;
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { locale, pageId, title, description, noindex = false } = Astro.props;
+
+const ogLocales: Record<Locale, string> = {
+  cs: 'cs_CZ',
+  sk: 'sk_SK',
+  de: 'de_DE',
+  en: 'en_GB',
+};
+
+const path = pageId ? pagePath(pageId, locale) : undefined;
+const canonical = path ? absoluteUrl(path) : undefined;
+const alternates = pageId ? pageAlternates(pageId) : [];
+const xDefault = alternates.find((a) => a.locale === 'cs');
+const robots = indexingEnabled && !noindex ? 'index, follow' : 'noindex, nofollow';
+const ogImage = absoluteUrl('/og/3dfox-og.png');
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robots} />
+{canonical && <link rel="canonical" href={canonical} />}
+{alternates.map((a) => (
+  <link rel="alternate" hreflang={a.locale} href={absoluteUrl(a.path)} />
+))}
+{xDefault && <link rel="alternate" hreflang="x-default" href={absoluteUrl(xDefault.path)} />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="3D FOX" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonical && <meta property="og:url" content={canonical} />}
+<meta property="og:locale" content={ogLocales[locale]} />
+{alternates
+  .filter((a) => a.locale !== locale)
+  .map((a) => (
+    <meta property="og:locale:alternate" content={ogLocales[a.locale]} />
+  ))}
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="3D FOX" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+<link rel="icon" href={href('/favicon-32.png')} sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+<meta name="theme-color" content="#f6f7f3" />

@@ -1,0 +1,41 @@
+---
+/**
+ * Stránka 404 s odkazy na homepage všech jazyků. Statický hosting servíruje
+ * jeden soubor 404.html pro všechny jazyky, proto je text ve všech jazycích.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getUi } from '../i18n/content';
+import { getLanguageNames } from '../i18n/languages';
+import { locales } from '../i18n/routes';
+import { pageHref } from '../i18n/url';
+import Icon from '../components/ui/Icon.astro';
+
+const uis = await Promise.all(locales.map(async (l) => ({ locale: l, ui: await getUi(l) })));
+const names = await getLanguageNames();
+const cs = uis[0]?.ui;
+if (!cs) throw new Error('Chybí slovník cs');
+---
+
+<BaseLayout locale="cs" title={cs.notFound.title} description={cs.notFound.text} noindex>
+  <section class="pt-[calc(var(--header-height)+4rem)] pb-24 lg:pb-32">
+    <div class="container-site">
+      <p class="eyebrow">404</p>
+      <h1 class="mt-4 max-w-3xl text-h1 font-bold tracking-tight">{cs.notFound.heading}</h1>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2">
+        {uis.map(({ locale, ui }) => (
+          <li lang={locale} class="rounded-[var(--radius-card)] border border-line bg-surface p-6">
+            <p class="text-ink-muted">{ui.notFound.text}</p>
+            <a
+              href={pageHref('home', locale)}
+              hreflang={locale}
+              class="link mt-4 inline-flex items-center gap-2"
+            >
+              {ui.notFound.homeLink} – {names[locale]}
+              <Icon name="arrow-right" size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

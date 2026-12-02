@@ -1,0 +1,143 @@
+{
+  "title": "3D FOX | Filamenty z vlastnej výroby, 3D tlač a servis",
+  "description": "Filamenty PLA a PETG vyrábame sami v Liberci. Zákazková 3D tlač, servis 3D tlačiarní a e-shop pre Slovensko.",
+  "hero": {
+    "eyebrow": "Vyrobené v Česku",
+    "heading": "Filament vyrábame sami.",
+    "headingAccent": "Vo vlastnej výrobe v Liberci.",
+    "text": "Presnosť, ktorú si strážime. Kvalita, za ktorú ručíme. Filamenty PLA a PETG, zákazková 3D tlač a servis tlačiarní.",
+    "primary": {
+      "label": "E-shop",
+      "target": "eshop"
+    },
+    "secondary": {
+      "label": "Zákazková výroba",
+      "target": "zakazkova-vyroba"
+    },
+    "sceneLabel": "Animácia: cievka filamentu 3D FOX, z ktorej sa odvíja vlákno a tlačí model vrstvu po vrstve.",
+    "fallbackAlt": "Cievka filamentu 3D FOX, z ktorej vlákno tlačí model vrstvu po vrstve.",
+    "scrollHint": "Posunúť na obsah"
+  },
+  "trust": {
+    "heading": "Čísla hovoria za nás",
+    "items": [
+      {
+        "value": 43000,
+        "suffix": " kg+",
+        "label": "vyrobeného filamentu",
+        "source": "https://fox-filaments.cz/ (počítadlo „vyrobených kg“)"
+      },
+      {
+        "value": 20000,
+        "suffix": "+",
+        "label": "spokojných zákazníkov",
+        "source": "https://fox-filaments.cz/ (počítadlo)"
+      },
+      {
+        "value": 25,
+        "suffix": "+",
+        "label": "farebných variantov",
+        "source": "https://fox-filaments.cz/filamenty/ (FAQ „více než 25“, potvrzeno Janem 2026-12-02)"
+      },
+      {
+        "text": "± 0,03 mm",
+        "label": "presnosť priemeru vlákna",
+        "source": "https://fox-filaments.cz/filamenty/ (průměr 1,75 mm, tolerance ± 0,03 mm)"
+      }
+    ]
+  },
+  "production": {
+    "eyebrow": "Vlastná výroba",
+    "heading": "Od granulátu po cievku",
+    "text": "Filamenty PLA a PETG vyrábame v Liberci a každá šarža prechádza kontrolou kvality. Poznáme potreby tlačiarov – sami tlačíme.",
+    "steps": [
+      {
+        "title": "Kvalitný granulát",
+        "text": "Vychádzame z vysoko kvalitných granulátov. Výsledkom je vlákno bez bublín.",
+        "imageNote": "[DOPLNIT: fotka granulátu]"
+      },
+      {
+        "title": "Výroba pod dohľadom",
+        "text": "Plynulý proces výroby pod neustálym dohľadom, od prototypov po funkčné diely.",
+        "imageNote": "[DOPLNIT: fotka výrobnej linky]"
+      },
+      {
+        "title": "Laserové meranie priemeru",
+        "text": "Priemer 1,75 mm s toleranciou ± 0,03 mm meria laserový senzor v reálnom čase. Pri prekročení tolerancie sa linka okamžite zastaví.",
+        "imageNote": "[DOPLNIT: fotka laserového senzora]"
+      },
+      {
+        "title": "Refill balenie",
+        "text": "Žiadne zbytočné jednorazové cievky. Refill stiahneme tromi páskami a vákuovo zabalíme so silikagélom proti vlhkosti.",
+        "imageNote": "[DOPLNIT: fotka balenia refillu]"
+      }
+    ],
+    "cta": {
+      "label": "Filamenty v e-shope",
+      "target": "eshop"
+    }
+  },
+  "services": {
+    "eyebrow": "Čo pre vás urobíme",
+    "heading": "Sme viac než len výrobcovia filamentu",
+    "items": [
+      {
+        "target": "zakazkova-vyroba",
+        "title": "Zákazková výroba",
+        "text": "Reverzné inžinierstvo, vývoj a výroba dielov 3D tlačou pre bežný život aj priemysel.",
+        "icon": "gear",
+        "cta": "Viac o zákazkovej výrobe"
+      },
+      {
+        "target": "servis",
+        "title": "Servis tlačiarní",
+        "text": "Údržba, opravy, upgrade a poradenstvo pre väčšinu dostupných 3D tlačiarní.",
+        "icon": "wrench",
+        "cta": "Viac o servise"
+      },
+      {
+        "target": "eshop",
+        "title": "E-shop",
+        "text": "Filamenty, 3D tlačiarne, 3D perá, náhradné diely a príslušenstvo.",
+        "icon": "cart",
+        "cta": "Prejsť do e-shopu"
+      }
+    ]
+  },
+  "eshop": {
+    "eyebrow": "E-shop",
+    "heading": "Nakupujte priamo u výrobcu",
+    "text": "Pre Slovensko máme vlastný e-shop s rovnakou ponukou a rovnakými cenami, len v eurách.",
+    "points": [
+      "Filament priamo od výrobcu z Liberca",
+      "Refill kompatibilný s AMS Bambu Lab",
+      "Rovnaká ponuka ako v českom e-shope"
+    ],
+    "cta": "Prejsť do e-shopu",
+    "reviewsLabel": "Overené recenzie na Heureka.sk"
+  },
+  "about": {
+    "eyebrow": "Lokálna značka",
+    "heading": "Za značkou 3D FOX stoja ľudia",
+    "text": "Sídlime v Liberci, neďaleko priemyselnej zóny Sever. Na pobočke vám ukážeme 3D tlačiarne aj všetky farebné varianty filamentov a radi poradíme.",
+    "points": [
+      "Pobočka v Liberci, otvorené po–pi 8–16 h",
+      "Ukážky 3D tlače a všetkých farieb filamentov",
+      "Servis a údržba tlačiarní na mieste"
+    ],
+    "imageNote": "[DOPLNIT: fotka tímu alebo pobočky]",
+    "partnersHeading": "Medzi našich dlhodobých partnerov patria"
+  },
+  "finalCta": {
+    "heading": "Máte projekt alebo tlačiareň na opravu?",
+    "text": "Ozvite sa nám, radi poradíme.",
+    "primary": {
+      "label": "Kontaktujte nás",
+      "target": "kontakt"
+    },
+    "secondary": {
+      "label": "Prejsť do e-shopu",
+      "target": "eshop"
+    }
+  }
+}

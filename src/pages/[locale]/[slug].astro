@@ -1,0 +1,56 @@
+---
+/**
+ * Zástupné podstránky ve všech jazycích podle mapy v src/i18n/routes.ts.
+ * Obsah: src/content/pages/<jazyk>/<id>.json
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RichText from '../../components/ui/RichText.astro';
+import { getPageContent, getUi } from '../../i18n/content';
+import { locales, pageIds, routes, type Locale, type PageId } from '../../i18n/routes';
+
+export function getStaticPaths() {
+  return pageIds
+    .filter((id): id is Exclude<PageId, 'home'> => id !== 'home')
+    .flatMap((id) =>
+      locales.flatMap((locale) => {
+        const slug = routes[id][locale];
+        return slug ? [{ params: { locale, slug }, props: { id, locale } }] : [];
+      }),
+    );
+}
+
+interface Props {
+  id: Exclude<PageId, 'home'>;
+  locale: Locale;
+}
+
+const { id, locale } = Astro.props;
+const content = await getPageContent(locale, id);
+const ui = await getUi(locale);
+---
+
+<BaseLayout locale={locale} pageId={id} title={content.title} description={content.description}>
+  <section class="relative overflow-hidden pt-[calc(var(--header-height)+4rem)] pb-24 lg:pb-32">
+    <div class="placeholder-grid" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <p class="eyebrow">3D FOX</p>
+      <h1 class="mt-4 max-w-4xl text-h1 font-bold tracking-tight">{content.heading}</h1>
+      <p class="mt-6 max-w-2xl text-lead text-ink-muted">
+        <RichText text={content.intro} />
+      </p>
+      <p class="mt-10 text-sm text-ink-muted">{ui.placeholderNote}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .placeholder-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgb(29 29 27 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(29 29 27 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 70% 30%, black, transparent 70%);
+  }
+</style>

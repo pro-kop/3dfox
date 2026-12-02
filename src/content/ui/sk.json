@@ -1,0 +1,36 @@
+{
+  "languageName": "Slovenčina",
+  "skipToContent": "Preskočiť na obsah",
+  "homeLinkLabel": "3D FOX – úvodná stránka",
+  "mainNavLabel": "Hlavná navigácia",
+  "nav": {
+    "home": "Úvod",
+    "robotika": "Robotika",
+    "zakazkova-vyroba": "Zákazková výroba",
+    "kurzy": "Kurzy a školenia",
+    "servis": "Servis tlačiarní",
+    "kontakt": "Kontakt",
+    "gdpr": "Ochrana osobných údajov"
+  },
+  "eshop": "E-shop",
+  "newTab": "otvorí sa na novej karte",
+  "menuOpen": "Otvoriť menu",
+  "menuClose": "Zavrieť menu",
+  "languageSwitcherLabel": "Jazyk",
+  "footer": {
+    "claim": "Skracujeme vzdialenosť medzi hobby a profi.",
+    "navHeading": "Web",
+    "legalHeading": "Informácie",
+    "socialHeading": "Sledujte nás",
+    "aiAssistants": "Pre AI asistentov",
+    "languageHeading": "Jazyk",
+    "operator": "Prevádzkovateľ"
+  },
+  "notFound": {
+    "title": "Stránka sa nenašla",
+    "heading": "Táto stránka sa nevytlačila.",
+    "text": "Stránka, ktorú hľadáte, neexistuje alebo bola presunutá. Pokračujte na úvodnú stránku v niektorom z jazykov:",
+    "homeLink": "Úvodná stránka"
+  },
+  "placeholderNote": "Obsah stránky pripravujeme."
+}
