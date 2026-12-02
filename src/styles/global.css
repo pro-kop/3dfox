@@ -1,0 +1,239 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+
+/*
+ * Design tokeny 3D FOX (CLAUDE.md, sekce 5 a 11).
+ * Barvy převzaté z e-shopu 3dfoxshop.cz (--color-primary #63B521, --color-secondary #188EF0).
+ * Kontrasty (WCAG 2.2 AA) ověřené výpočtem – viz komentáře u barev a docs/faze-0-souhrn.md.
+ */
+@theme {
+  /* Plochy */
+  --color-bg: #f6f7f3; /* hlavní pozadí, světlý teplý odstín (ne čistě bílá) */
+  --color-surface: #ffffff; /* karty */
+  --color-surface-2: #e9ece4; /* tlumené plochy, pruhy */
+  --color-line: #d3d8cd; /* dekorativní linky (ne nositel informace) */
+  --color-line-strong: #737b73; /* okraje ovládacích prvků: 4,1 : 1 na bg (≥ 3 : 1) */
+
+  /* Text */
+  --color-ink: #1d1d1b; /* barva z loga; 15,7 : 1 na bg */
+  --color-ink-muted: #4b514b; /* 7,6 : 1 na bg, 6,8 : 1 na surface-2 */
+
+  /* Konverzní (sekundární) barva = zelená e-shopu */
+  --color-brand: #63b521; /* jen jako plocha s tmavým textem (ink 6,6 : 1), nikdy bílý text (2,6 : 1) */
+  --color-brand-hover: #7bc83f; /* ink na ní 8,2 : 1 */
+  --color-brand-ink: #3b7313; /* zelený text na bg: 5,4 : 1 */
+
+  /* Akcent = modrá e-shopu */
+  --color-accent: #188ef0; /* 3,2 : 1 na bg – jen velký text, ikony, UI prvky */
+  --color-accent-ink: #0a66b5; /* odkazy a běžný text: 5,5 : 1 na bg */
+
+  /* Tmavé sekce */
+  --color-dark: #121412; /* bílý text 18,5 : 1; brand 7,2 : 1; accent 5,4 : 1 */
+  --color-dark-2: #1d211d;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #b8bfb8; /* 9,9 : 1 na dark */
+
+  /* Písmo – hostované lokálně (Fontsource), žádné Google Fonts */
+  --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluidní velikosti nadpisů */
+  --text-display: clamp(2.5rem, 1.5rem + 4.5vw, 5.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --text-h1--line-height: 1.05;
+  --text-h2: clamp(1.875rem, 1.4rem + 1.9vw, 3rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-h3--line-height: 1.2;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+
+  /* Zaoblení – tlačítka a prvky 10–12 px jako e-shop (10 px) */
+  --radius-btn: 10px;
+  --radius-card: 12px;
+  --radius-panel: 24px;
+
+  /* Stíny */
+  --shadow-soft: 0 1px 2px rgb(18 20 18 / 0.06), 0 2px 8px rgb(18 20 18 / 0.05);
+  --shadow-lift: 0 2px 4px rgb(18 20 18 / 0.06), 0 12px 32px -8px rgb(18 20 18 / 0.18);
+  --shadow-float: 0 8px 32px -8px rgb(18 20 18 / 0.25);
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Časování animací (CSS i GSAP čte stejné hodnoty) */
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 600ms;
+  --header-height: 4.5rem;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-brand);
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  }
+
+  /* Tlačítka: hover = zesvětlení/plná výplň + posun o 1 px nahoru + šipka doprava */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.35rem;
+    border-radius: var(--radius-btn);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-base) var(--ease-out-expo),
+      color var(--duration-base) var(--ease-out-expo),
+      border-color var(--duration-base) var(--ease-out-expo),
+      box-shadow var(--duration-base) var(--ease-out-expo),
+      transform var(--duration-base) var(--ease-out-expo);
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+  .btn .btn-icon {
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+  .btn:hover .btn-icon {
+    transform: translateX(3px);
+  }
+
+  .btn-primary {
+    background-color: var(--color-brand);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-soft);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-brand-hover);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .btn-secondary {
+    border: 2px solid var(--color-ink);
+    color: var(--color-ink);
+    background-color: transparent;
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  .on-dark .btn-secondary {
+    border-color: var(--color-on-dark);
+    color: var(--color-on-dark);
+  }
+  .on-dark .btn-secondary:hover {
+    background-color: var(--color-on-dark);
+    color: var(--color-dark);
+  }
+
+  /* Textové odkazy: podtržení se vykreslí zleva doprava */
+  .link {
+    color: var(--color-accent-ink);
+    font-weight: 600;
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--duration-base) var(--ease-out-expo);
+  }
+  .link:hover {
+    background-size: 100% 2px;
+  }
+
+  /* Štítek nad nadpisem sekce */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-brand-ink);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.5rem;
+    height: 2px;
+    background-color: currentColor;
+  }
+  .on-dark .eyebrow {
+    color: var(--color-brand);
+  }
+
+  /* Viditelně označené chybějící podklady */
+  .todo {
+    display: inline;
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+    background-color: #fff3c4;
+    color: #5c4300; /* 8,4 : 1 na #fff3c4 */
+    font-weight: 600;
+    box-decoration-break: clone;
+  }
+}
