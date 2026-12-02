@@ -1,0 +1,53 @@
+# Náhled konceptu na GitHub Pages (https://pro-kop.github.io/3dfox/).
+# Vyžaduje: Settings → Pages → Build and deployment → Source: „GitHub Actions“.
+# Náhled je vždy noindex (PUBLIC_INDEXING=false).
+name: Náhled na GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  PUBLIC_SITE_URL: https://pro-kop.github.io
+  PUBLIC_BASE_PATH: /3dfox/
+  PUBLIC_INDEXING: 'false'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run build
+      # Testy používají nainstalovaný Google Chrome (je na runneru ubuntu-latest).
+      - run: npm run test
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1

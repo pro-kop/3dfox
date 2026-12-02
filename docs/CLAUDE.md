@@ -66,6 +66,9 @@ Po založení projektu je ověř a uprav podle skutečného `package.json`.
 - Náhled buildu: `npm run preview`
 - Kontrola formátu: `npm run format:check`
 - Testy: `npm run test` (Playwright, proti náhledu buildu; nejdřív `npm run build`). Používá nainstalovaný Google Chrome (`channel: 'chrome'`), Playwright si prohlížeče nestahuje.
+- Screenshoty (při běžícím `npm run preview` na portu 4321): `node scripts/screenshots.mjs /cs/ /de/` a `node scripts/screenshots-states.mjs` → `docs/screenshots/faze-0/`. V Git Bash spouštět s `MSYS_NO_PATHCONV=1`, jinak se cesty `/cs/` převedou na cesty Windows.
+- Běžící náhled ukončí `npx astro preview stop` (Playwright jinak znovu použije starý server).
+- Build pro náhled na GitHub Pages: `PUBLIC_SITE_URL=https://pro-kop.github.io PUBLIC_BASE_PATH=/3dfox/ npm run build` (stejně běží workflow `.github/workflows/pages.yml`).
 - Proměnné prostředí: viz `.env.example` (`PUBLIC_SITE_URL`, `PUBLIC_BASE_PATH`, `PUBLIC_INDEXING`). Výchozí build je `noindex`; produkce: `PUBLIC_INDEXING=true`.
 - Verze (ověřeno 2026-12-02): Node `24.22.1` (instalace Node 26 LTS na firemním PC není možná), npm `11.19.1`, Astro `7.4.14`, `@astrojs/sitemap` `3.7.7`, `@astrojs/check` `0.9.12`, TypeScript `6.0.3` (TS 7 zatím nepodporuje `@astrojs/check` ani `typescript-eslint`), Tailwind CSS `4.3.5` (`@tailwindcss/vite`), Three.js `0.187.0`, GSAP `3.15.1`, `@fontsource-variable/space-grotesk` `5.3.0`, ESLint `10.16.0`, `typescript-eslint` `8.74.0`, `eslint-plugin-astro` `3.2.3`, Prettier `3.10.1`, Playwright `1.65.2`
 - Licence: vše MIT / Apache-2.0, font OFL-1.1, GSAP „Standard No Charge License“ (zdarma i pro komerční použití; nesmí se použít v nástroji, který konkuruje Webflow).
@@ -163,5 +166,18 @@ Po založení projektu je ověř a uprav podle skutečného `package.json`.
 - 2026-12-02 – Jazyky na jedné doméně s prefixem i pro češtinu (`/cs/`), lokalizované slugy – jednodušší správa, jedna doména pro SEO, prefixy jsou konzistentní.
 - 2026-12-02 – Obsah oddělený od kódu – zákazník bude texty později upravovat sám, CMS se vybere později.
 - 2026-12-02 – Hero se skutečným 3D (Three.js) a statickým záložním obrázkem – výrazný technický dojem bez ztráty přístupnosti.
-- 2026-12-02 – Barvy: sekundární `#57ab1f`, akcent `#0086FF` – zadání od Jana.
-- [datum] – [rozhodnutí] – [důvod]
+- ~~2026-12-02 – Barvy: sekundární `#57ab1f`, akcent `#0086FF` – zadání od Jana.~~ Nahrazeno rozhodnutím níže.
+- 2026-12-02 – Barvy převzaté z e-shopu a loga: konverzní `#63B521` (jen s tmavým textem `#1D1D1B`, 6,6 : 1; hover `#7BC83F`), akcent `#188EF0` (jen velký text, ikony a UI prvky; pro text a odkazy `#0A66B5`, 5,5 : 1), zelený text `#3B7313` (5,4 : 1), pozadí `#F6F7F3`, text `#1D1D1B`, tlumený text `#4B514B`, tmavé sekce `#121412`. Vše v `src/styles/global.css` – aby se web vizuálně nelišil od e-shopu (Jan).
+- 2026-12-02 – Zaoblení: tlačítka 10 px (jako e-shop), karty 12 px, velké panely 24 px.
+- 2026-12-02 – Hover efekty: tlačítka zesvětlí/vyplní, posunou se o 1 px nahoru a šipka o 3 px doprava; textové odkazy podtržení vykreslené zleva; karty se zvednou o 4 px, okraj zezelená a pod kurzorem svítí zelená stopa; ikony se natočí. Vše 150–600 ms s `ease-out-expo`, při `prefers-reduced-motion` vypnuto.
+- 2026-12-02 – Logo webu je „3D FOX“ z 3dfox.cz (`src/assets/logo/`); dodaný `3dfox-logo.svg` je logo FOX FILAMENTS (použit jen jako zdroj značky pro favicon).
+- 2026-12-02 – E-shopy: `cs` 3dfoxshop.cz, `sk` shop.3dfox.sk, `de` 3dfoxshop.de, `en` 3dfoxshop.com (doména zatím neodpovídá, přesměrování zajistí zákazník) – Jan.
+- 2026-12-02 – Stránky Robotika a Kurzy a školení jen v `cs`; v `sk`, `de`, `en` se nezobrazují ani v menu – Jan.
+- 2026-12-02 – Stránka Obchodní podmínky vypuštěna (web nic neprodává, e-shop má vlastní VOP); Ochrana osobních údajů zůstává – Jan.
+- 2026-12-02 – Hero CTA: `cs` Kurzy a kroužky + E-shop, `sk` E-shop + Zakázková výroba, `de`/`en` Zakázková výroba + Kontakt – Jan / zadání.
+- 2026-12-02 – Sociální sítě stejné pro všechny jazyky: FB 3dfoxcz, IG 3dfoxcz, IG 3dfoxsk; social proof: Heureka.cz (cs), Heureka.sk (sk), Trusted Shops (de) – Jan.
+- 2026-12-02 – Počet barevných variant: „25+“ – Jan.
+- 2026-12-02 – Chybějící fotky: wireframe s popisem `[DOPLNIT: …]` (`ImagePlaceholder`) s pevným poměrem stran – Jan dodá fotky později.
+- 2026-12-02 – Jazykové routování: mapa stránek v `src/i18n/routes.ts`, kořen `/` přesměruje meta refreshem (statický hosting neumí 301 bez konfigurace serveru); pokud stránka v jazyce chybí, přepínač vede na homepage jazyka.
+- 2026-12-02 – `trailingSlash: 'always'` + `build.format: 'directory'` – každá stránka je `…/index.html`, funguje na Webglobe i GitHub Pages bez přepisovacích pravidel.
+- 2026-12-02 – Náhled konceptu na GitHub Pages (`pro-kop/3dfox`) přes GitHub Actions, vždy `noindex`.

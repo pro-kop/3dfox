@@ -77,3 +77,24 @@ Evidence převzatých textů a obrázků (CLAUDE.md, sekce 6). Stav ke dni 2026-
 - **Fotky pobočky / týmu / „kdo za značkou stojí“** v použitelné kvalitě pro sekci O nás (na /kontakt/ jsou jen portréty zaměstnanců).
 - Rok založení, příběh firmy, počet kurzistů/absolventů – nikde neuvedeno.
 - Obchodní podmínky (text) – na obou webech chybí.
+
+## Použití v projektu (fáze 0)
+
+Sloupec „Kde v projektu“ výše platí pro stav po kroku A. Po implementaci:
+
+| Zdroj | Kde v projektu |
+|---|---|
+| Claim „Zkracujeme vzdálenost mezi hobby a profi“ (3dfox.cz), DE verze „Wir verkürzen die Distanz zwischen Hobby und Professionalität.“ (https://3dfox.cz/de/) | `src/content/ui/*.json` → `footer.claim` |
+| „Vyrobeno v Česku“, „Přesnost, kterou si hlídáme. Kvalita, za kterou ručíme.“, „Známe potřeby tiskařů – sami tiskneme.“ (fox-filaments.cz) | `src/content/home/*.json` → `hero`, `production.text` |
+| Čísla 43 000 kg, 20 000 zákazníků (fox-filaments.cz, počítadla), 25+ barev (fox-filaments.cz/filamenty FAQ, potvrzeno Janem), ± 0,03 mm (fox-filaments.cz/filamenty) | `src/content/home/*.json` → `trust`, `src/pages/llms.txt.ts` |
+| Granulát, výroba pod dohledem, laserové měření, refill balení (fox-filaments.cz/filamenty) | `src/content/home/*.json` → `production.steps`, `src/pages/llms.txt.ts` |
+| Texty služeb (3dfox.cz, fox-filaments.cz), robotika (3dfox.cz/robotika), kurzy (3dfox.cz/skoleni-kurzy) | `src/content/home/*.json` → `services`, `courses`; `src/content/pages/**` (meta popisy) |
+| E-shop: nabídka (fox-filaments.cz), „stejná nabídka a ceny v eurech“ (fox-filaments.cz/filamenty FAQ), „Průměrná doba dodání 1,8 dne“ (https://www.3dfoxshop.cz/) | `src/content/home/cs.json`, `sk.json` → `eshop` |
+| Pobočka Liberec, otevírací doba, „Za značkou 3D FOX stojí lidé“, „Mezi naše dlouhodobé partnery patří“ (fox-filaments.cz/pobocka-liberec); zóna Sever (3dfox.cz/kariera) | `src/content/home/*.json` → `about`; adresa i v `src/components/home/OrganizationJsonLd.astro` |
+| Provozovatel, IČO (patička 3dfox.cz) | `src/config/site.ts` → patička, JSON-LD, llms.txt |
+| Logo 3D FOX `2021_04_Datovy-zdroj-1.svg` (3dfox.cz) | `src/assets/logo/3dfox-logo.svg` (hlavička), `public/logo/` (JSON-LD) |
+| Logo 3D FOX bílé `2021_05_3D_fox_logo_bile.svg` (3dfox.cz) | `src/assets/logo/3dfox-logo-outline.svg` (patička, OG obrázek) |
+| Značka lišky z dodaného `graficke-podklady/3dfox-logo.svg` | `public/favicon.svg`, `public/favicon-32.png`, `public/apple-touch-icon.png` |
+| Loga partnerů (dodal Jan, `graficke-podklady/partneri/`) | `src/assets/partners/` (sekce O nás) |
+
+Stažené fotky z `graficke-podklady/stazeno/` zatím na webu použité nejsou (homepage používá wireframy pro fotky, které dodá Jan).
